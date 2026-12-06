@@ -13,8 +13,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
+:root{
+  --acc:var(--acc);
+  --acc-dim:var(--acc-dim);
+  --acc-deep:var(--acc-deep);
+  --warn:var(--warn);
+  --bg:#05090a;
+  --txt:#cfe8e8;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:#05090a;color:#cfe8e8;
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
   font-family:"Courier New",ui-monospace,"DejaVu Sans Mono",monospace;font-size:15px;line-height:1.3}
 body{padding-bottom:calc(70px + env(safe-area-inset-bottom));
   background-image:repeating-linear-gradient(0deg,rgba(53,224,224,.025) 0 1px,transparent 1px 3px)}
@@ -22,44 +30,44 @@ h1,h2,h3,p{margin:0;font-weight:normal}
 button{font-family:inherit}
 
 /* ---------- HEADER ---------- */
-.top{position:sticky;top:0;z-index:20;background:#05090a;border-bottom:2px solid #0e7d7d;
+.top{position:sticky;top:0;z-index:20;background:#05090a;border-bottom:2px solid var(--acc-dim);
   padding:calc(6px + env(safe-area-inset-top)) 10px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
-.brand{font-weight:bold;letter-spacing:.14em;color:#35e0e0;font-size:16px;
+.brand{font-weight:bold;letter-spacing:.14em;color:var(--acc);font-size:16px;
   text-shadow:0 0 8px rgba(53,224,224,.55)}
-.brand i{font-style:normal;color:#ffcc33}
+.brand i{font-style:normal;color:var(--warn)}
 .v{display:block;color:#5b7777;font-size:9px;letter-spacing:.14em;text-shadow:none}
 .hstat{font-size:10px;color:#6d8a8a;text-align:right;line-height:1.4;letter-spacing:.06em}
-.hstat b{color:#ffcc33;font-weight:normal}
+.hstat b{color:var(--warn);font-weight:normal}
 
 main{padding:10px 8px 20px;max-width:640px;margin:0 auto}
 
 /* ---------- PANEL ---------- */
-.panel{border:2px solid #14494b;background:#070d0e;margin-bottom:10px;position:relative}
+.panel{border:2px solid var(--acc-deep);background:#070d0e;margin-bottom:10px;position:relative}
 .panel::before{content:"";position:absolute;inset:2px;border:1px solid #0b2426;pointer-events:none}
-.ptitle{background:#0e7d7d;color:#03191a;font-size:11px;font-weight:bold;letter-spacing:.14em;
+.ptitle{background:var(--acc-dim);color:#03191a;font-size:11px;font-weight:bold;letter-spacing:.14em;
   padding:4px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;
-  border-bottom:2px solid #14494b}
+  border-bottom:2px solid var(--acc-deep)}
 .ptitle span:last-child{color:#04302f;font-weight:normal}
 .pbody{padding:9px 8px;position:relative}
 
 /* ---------- BUTTONS ---------- */
-.btn{appearance:none;border:2px solid #14494b;background:#0b1416;color:#9fd8d8;
-  font:inherit;font-size:12px;letter-spacing:.07em;padding:6px 10px;min-height:44px;
+.btn{appearance:none;border:2px solid var(--acc-deep);background:#0b1416;color:#9fd8d8;
+  font:inherit;font-size:13px;letter-spacing:.07em;padding:6px 10px;min-height:44px;
   display:inline-flex;align-items:center;justify-content:center;gap:6px;text-transform:uppercase;
   border-radius:0;cursor:pointer;transition:background .08s,color .08s}
-.btn:active{background:#14494b;color:#eaffff}
-.btn.on{background:#35e0e0;border-color:#35e0e0;color:#04191a;font-weight:bold}
-.btn.pri{background:#0e7d7d;border-color:#35e0e0;color:#eaffff}
-.btn.pri:active{background:#35e0e0;color:#04191a}
+.btn:active{background:var(--acc-deep);color:#eaffff}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#04191a;font-weight:bold}
+.btn.pri{background:var(--acc-dim);border-color:var(--acc);color:#eaffff}
+.btn.pri:active{background:var(--acc);color:#04191a}
 .btn.dan{border-color:#6d211c;color:#ff8a80}
 .btn.dan:active{background:#6d211c;color:#fff}
 .btn.wide{width:100%}
-.btn.nbtn{min-width:46px;font-size:16px;padding:0 6px;color:#35e0e0}
+.btn.nbtn{min-width:46px;font-size:16px;padding:0 6px;color:var(--acc)}
 .btn:disabled{opacity:.35}
 
 /* ---------- NAV ROW ---------- */
 .navrow{display:flex;align-items:stretch;gap:6px;margin-bottom:8px}
-.navlab{flex:1;text-align:center;border:2px dashed #14494b;padding:4px;min-height:46px;
+.navlab{flex:1;text-align:center;border:2px dashed var(--acc-deep);padding:4px;min-height:46px;
   display:flex;flex-direction:column;justify-content:center}
 .nd1{font-size:14px;color:#eaffff;letter-spacing:.08em}
 .nd2{font-size:9.5px;color:#6d8a8a;letter-spacing:.08em;margin-top:2px}
@@ -72,13 +80,13 @@ main{padding:10px 8px 20px;max-width:640px;margin:0 auto}
 .tlinner.zoom{width:924px;min-width:924px}
 
 .daterow{display:flex;height:14px;font-size:8.5px;color:#3f5c5c;letter-spacing:.03em;margin-bottom:2px}
-.daterow span{flex:1 1 0;min-width:0;padding-left:2px;border-left:1px solid #14494b;overflow:hidden;white-space:nowrap}
+.daterow span{flex:1 1 0;min-width:0;padding-left:2px;border-left:1px solid var(--acc-deep);overflow:hidden;white-space:nowrap}
 .daterow span:first-child{border-left:0}
 .daterow.zoomrow span{flex:0 0 114px}
 
 .tlmeta{font-size:9px;letter-spacing:.12em;color:#7ea2a2;margin-bottom:3px}
 .tlmeta b{color:#eaffff;font-weight:normal}
-.strip{display:flex;height:78px;border:2px solid #14494b;background:#080f10;position:relative}
+.strip{display:flex;height:var(--stripH,78px);border:2px solid var(--acc-deep);background:#080f10;position:relative}
 .strip .grid{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to top,transparent 0,transparent 24%,#0d1c1e 24.5%,transparent 25%,
   transparent 49%,#0d1c1e 49.5%,transparent 50%,transparent 74%,#0d1c1e 74.5%,transparent 75%)}
@@ -88,7 +96,7 @@ main{padding:10px 8px 20px;max-width:640px;margin:0 auto}
 .cell.empty{background:repeating-linear-gradient(135deg,#0a1113 0 4px,#0c1517 4px 8px)}
 .cell{background:#080f10}
 .cell.sel{outline:2px solid #ffffff;outline-offset:-2px;z-index:3}
-.cell.now{border-top:3px solid #ffcc33}
+.cell.now{border-top:3px solid var(--warn)}
 
 .cell .fill{position:absolute;left:0;right:0;bottom:0;display:block;border-top:2px solid rgba(255,255,255,.55)}
 .cell .cnum{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:9px;
@@ -100,7 +108,7 @@ main{padding:10px 8px 20px;max-width:640px;margin:0 auto}
   border-left:1px solid #123033;overflow:hidden}
 .hrow .hc.small{color:#2f4747;text-align:center;padding:0;font-size:8px;letter-spacing:-1px}
 .hrow .hc:first-child{border-left:0}
-.hrow .hc.now{color:#ffcc33;border-left-color:#ffcc33;font-weight:bold}
+.hrow .hc.now{color:var(--warn);border-left-color:var(--warn);font-weight:bold}
 .hrow .hc.zoomcell{flex:0 0 38px}
 
 /* ---------- WEEK ROWS ---------- */
@@ -108,17 +116,125 @@ main{padding:10px 8px 20px;max-width:640px;margin:0 auto}
 .dlabel{flex:0 0 46px;font-size:9.5px;color:#8fb8b8;display:flex;flex-direction:column;
   justify-content:center;line-height:1.15;letter-spacing:.02em;cursor:pointer}
 .dlabel b{font-size:11px;color:#eaffff;font-weight:normal}
-.dlabel.cur b{color:#ffcc33}
+.dlabel.cur b{color:var(--warn)}
 .dlabel.cur{background:#0b1a1c}
-.dlabel .tdy{color:#ffcc33 !important}
-.wstrip{flex:1;display:flex;height:32px;border:1px solid #14494b;background:#080f10;min-width:0;position:relative}
+.dlabel .tdy{color:var(--warn) !important}
+.wstrip{flex:1;display:flex;height:32px;border:1px solid var(--acc-deep);background:#080f10;min-width:0;position:relative}
 .wcell{flex:1 1 0;min-width:0;border-right:1px solid #0a1416;position:relative;overflow:hidden}
 .wcell .wfill{position:absolute;left:0;right:0;bottom:0;display:block}
 .wcell:last-child{border-right:0}
 .wcell.empty{background:#0b1314}
 
+/* ---------- ГОД + АККОРДЕОН ---------- */
+.yrhead{border:2px solid var(--acc);background:#081819;text-align:center;padding:8px 6px 6px;
+  margin-bottom:6px}
+.yrhead b{display:block;font-size:30px;letter-spacing:.18em;color:#eaffff;line-height:1.05;
+  text-shadow:0 0 12px rgba(53,224,224,.45)}
+.yrhead span{display:block;font-size:10px;letter-spacing:.16em;color:#7ea2a2;margin-top:3px}
+.yrmove{display:flex;gap:5px;margin-top:7px}
+.yrmove .btn{flex:1;min-height:36px;font-size:12px}
+
+.acc{border:2px solid var(--acc-deep);background:#070d0e;margin-bottom:6px}
+.acchead{width:100%;display:flex;align-items:center;gap:8px;background:#0b1a1c;border:0;
+  border-bottom:2px solid var(--acc-deep);color:#dff7f7;font:inherit;font-size:13px;letter-spacing:.1em;
+  padding:11px 9px;min-height:50px;text-align:left;cursor:pointer}
+.acc.open .acchead{background:#0e2b2b;color:#eaffff;border-bottom-color:var(--acc)}
+.acchead .ar{flex:0 0 auto;color:var(--acc);font-size:13px}
+.acchead .tt{flex:1;min-width:0}
+.acchead .sub{font-size:10px;color:#7ea2a2;letter-spacing:.06em}
+.accbody{padding:6px}
+.acc.closed .accbody{display:none}
+.acc.locked{opacity:.5}
+
+/* listrows */
+.mgroup{font-size:9.5px;letter-spacing:.16em;color:var(--acc);
+  border-bottom:1px solid var(--acc-deep);padding:7px 2px 3px;margin-top:2px}
+.wkrow{display:flex;align-items:center;gap:8px;border:2px solid #123033;background:#0a1416;
+  padding:7px 8px;margin-bottom:4px;min-height:52px;cursor:pointer;font-family:inherit;
+  color:inherit;width:100%;text-align:left}
+.wkrow:active{background:#12262a}
+.wkrow.cur{border-color:var(--acc)}
+.wkron{flex:0 0 66px;line-height:1.15;overflow:hidden}
+.wkron b{display:block;font-size:12.5px;color:#eaffff;font-weight:normal;letter-spacing:.04em}
+.wkron span{display:block;font-size:8.5px;color:#6d8a8a;margin-top:2px;white-space:nowrap}
+.wkrbar{flex:1;display:flex;height:26px;border:1px solid #123033;background:#080f10;min-width:0}
+.wkrbar i{flex:1 1 0;min-width:0;height:100%;display:block}
+.wkrcol{flex:0 0 62px;text-align:right;line-height:1.2}
+.wkrcol b{display:block;font-size:13px;color:var(--warn);font-weight:normal}
+.wkrcol span{display:block;font-size:8.5px;color:#6d8a8a}
+
+/* day rows в аккордеоне */
+.drow{display:flex;align-items:center;gap:8px;border:2px solid #123033;background:#0a1416;
+  padding:5px 8px;margin-bottom:4px;min-height:46px;cursor:pointer;font-family:inherit;
+  color:inherit;width:100%;text-align:left}
+.drow:active{background:#12262a}
+.drow.cur{border-color:var(--acc)}
+.drow.today .dron b{color:var(--warn)}
+.dron{flex:0 0 62px;line-height:1.15}
+.dron b{display:block;font-size:12px;color:#eaffff;font-weight:normal}
+.dron span{display:block;font-size:8.5px;color:#6d8a8a;margin-top:2px}
+.drbar{flex:1;height:30px;border:1px solid #123033;background:#080f10;position:relative;min-width:0;overflow:hidden}
+
+/* окошко дня */
+.daywin{border:2px solid var(--acc);background:#070d0e;padding:6px}
+.daywin .dwhead{display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--acc-deep);padding-bottom:5px;margin-bottom:6px}
+.dwhead b{font-size:15px;color:#eaffff;font-weight:normal;letter-spacing:.06em}
+.dwhead span{font-size:10px;color:var(--warn);letter-spacing:.08em}
+.exitbtn{width:100%;min-height:52px;margin-top:6px;font-size:14px}
+
+/* ---------- КАЛЕНДАРЬ НЕДЕЛЬ ---------- */
+.calbox{border:2px solid var(--acc-deep);padding:6px 4px 4px;background:#080f10}
+.calhead{display:flex;justify-content:space-between;align-items:center;font-size:11px;
+  letter-spacing:.1em;color:#eaffff;margin-bottom:5px}
+.calhead b{color:var(--acc);font-weight:normal}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.calwd{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:2px}
+.calwd span{text-align:center;font-size:8px;color:#5b7777;letter-spacing:0}
+.cday{position:relative;min-height:34px;border:1px solid #123033;background:#0a1416;
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:#a9cccc;
+  border-radius:0;padding:0;font-family:inherit;cursor:pointer;overflow:hidden}
+.cday.out{opacity:.28}
+.cday.today{border-color:var(--warn);color:var(--warn)}
+.cday.sel{outline:2px solid var(--acc);outline-offset:-2px}
+.cday.inweek{background:#16302f;color:#eaffff;box-shadow:inset 0 0 0 1px #2c6d6d}
+.cday.inweek .dn{color:#eaffff}
+.cday .heat{position:absolute;left:0;right:0;bottom:0;display:block}
+.cday .dn{position:relative;z-index:2}
+.monthbtns{display:flex;gap:4px;margin-bottom:5px}
+.monthbtns .btn{flex:1;min-height:34px;font-size:11px}
+
+/* ---------- НЕДЕЛИ (уровень 3) ---------- */
+.wkcard{border:2px solid var(--acc-deep);background:#080f10;margin-bottom:5px;padding:6px 7px;
+  display:flex;align-items:center;gap:8px;cursor:pointer}
+.wkcard:active{background:#0f1e20}
+.wkcard.cur{border-color:var(--acc)}
+.wkinfo{flex:0 0 auto;min-width:88px}
+.wkinfo b{display:block;font-size:12px;color:#eaffff;font-weight:normal;letter-spacing:.04em}
+.wkinfo span{display:block;font-size:8.5px;color:#6d8a8a;letter-spacing:.05em;margin-top:2px}
+.wkbar{flex:1;display:flex;height:30px;border:1px solid #123033;background:#0a1416;min-width:0}
+.wkbar i{flex:1 1 0;min-width:0;display:block;height:100%}
+
+/* ---------- ДНИ (уровень 2) ---------- */
+.daycard{display:flex;align-items:center;gap:8px;border:2px solid var(--acc-deep);background:#080f10;
+  padding:5px 7px;margin-bottom:4px;cursor:pointer}
+.daycard:active{background:#0f1e20}
+.daycard.cur{border-color:var(--acc)}
+.daycard.today .dl b{color:var(--warn)}
+.dl{flex:0 0 62px;line-height:1.1}
+.dl b{display:block;font-size:11.5px;color:#eaffff;font-weight:normal}
+.dl span{display:block;font-size:8.5px;color:#6d8a8a;margin-top:2px}
+.dbar{flex:1;display:flex;height:30px;border:1px solid #123033;background:#0a1416;min-width:0}
+.dbar i{flex:1 1 0;min-width:0;display:block}
+.dsum{flex:0 0 26px;text-align:right;font-size:10px;color:#7ea2a2}
+
+/* ---------- ХЛЕБНЫЕ КРОШКИ ---------- */
+.crumbs{display:flex;gap:4px;margin-bottom:6px}
+.crumbs .btn{flex:1;min-height:38px;font-size:11px;padding:2px 4px}
+.crumbs .btn.here{background:#0e2224;border-color:var(--acc);color:#9fe9e9}
+
 /* ---------- LEGEND ---------- */
-.mini{display:flex;border:2px solid #14494b;height:26px;margin-bottom:6px}
+.mini{display:flex;border:2px solid var(--acc-deep);height:26px;margin-bottom:6px}
 .mseg{flex:1;display:flex;align-items:center;gap:3px;padding-left:3px;min-width:0;overflow:hidden}
 .mseg em{font-style:normal;font-size:7.5px;color:#5b7777;letter-spacing:0;overflow:hidden}
 .mseg i{width:10px;height:16px;display:block;border:1px solid rgba(0,0,0,.4)}
@@ -142,10 +258,10 @@ main{padding:10px 8px 20px;max-width:640px;margin:0 auto}
 .ctitle{font-size:13.5px;color:#e6fbfb;word-break:break-word;letter-spacing:.02em}
 .cmeta{font-size:10px;color:#7ea2a2;margin-top:3px;letter-spacing:.04em}
 .cacts{display:flex;gap:4px}
-.cacts button{min-width:34px;min-height:34px;border:1px solid #14494b;background:#0b1416;
+.cacts button{min-width:34px;min-height:34px;border:1px solid var(--acc-deep);background:#0b1416;
   color:#9fd8d8;font-size:14px;padding:0}
-.cacts button:active{background:#14494b}
-.grouph{font-size:10px;letter-spacing:.14em;color:#0e7d7d;margin:12px 2px 5px;
+.cacts button:active{background:var(--acc-deep)}
+.grouph{font-size:10px;letter-spacing:.14em;color:var(--acc-dim);margin:12px 2px 5px;
   border-bottom:1px solid #123033;padding-bottom:3px;display:flex;justify-content:space-between}
 .grouph:first-child{margin-top:2px}
 .empty-note{color:#5b7777;font-size:11px;text-align:center;padding:16px 8px;letter-spacing:.06em}
@@ -154,30 +270,30 @@ main{padding:10px 8px 20px;max-width:640px;margin:0 auto}
 .field{margin-bottom:11px}
 .lab{font-size:10px;letter-spacing:.13em;color:#6d8a8a;margin-bottom:4px}
 input[type=text],input[type=date],input[type=time]{width:100%;background:#0a1416;
-  border:2px solid #14494b;color:#dff7f7;font:inherit;font-size:16px;padding:9px;
+  border:2px solid var(--acc-deep);color:#dff7f7;font:inherit;font-size:16px;padding:9px;
   min-height:48px;border-radius:0;appearance:none}
-input:focus{outline:none;border-color:#35e0e0;background:#0d1a1c}
+input:focus{outline:none;border-color:var(--acc);background:#0d1a1c}
 input[type=date],input[type=time]{color-scheme:dark}
 .pick{display:flex;gap:5px;margin-bottom:5px}
-.sb{flex:1 1 0;min-width:0;background-color:#0a1416;border:2px solid #14494b;color:#dff7f7;
+.sb{flex:1 1 0;min-width:0;background-color:#0a1416;border:2px solid var(--acc-deep);color:#dff7f7;
   font:inherit;font-size:16px;padding:9px 2px;min-height:54px;border-radius:0;appearance:none;
   text-align:center;text-align-last:center;color-scheme:dark}
-.sb:focus{outline:none;border-color:#35e0e0;background-color:#0e1c1e}
+.sb:focus{outline:none;border-color:var(--acc);background-color:#0e1c1e}
 .sb option{background:#0a1416;color:#dff7f7;font-size:16px}
 .colon{line-height:54px;color:#7fd4ff;font-size:18px;flex:0 0 auto}
 .two{display:flex;gap:6px}
 .two>*{flex:1;min-width:0}
 .cpick{display:flex;gap:5px}
-.cpick button{flex:1;min-height:52px;border:2px solid #14494b;background:#0b1416;
+.cpick button{flex:1;min-height:52px;border:2px solid var(--acc-deep);background:#0b1416;
   font:inherit;font-size:19px;font-weight:bold;padding:0;border-radius:0;color:#e6fbfb}
 .cpick button.on{color:#03191a;border-color:#fff}
 .snip{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
 .snip .btn{flex:1 1 0;min-height:38px;font-size:10.5px;padding:4px 5px;min-width:56px}
-.chk{display:flex;align-items:center;gap:9px;min-height:48px;border:2px solid #14494b;
+.chk{display:flex;align-items:center;gap:9px;min-height:48px;border:2px solid var(--acc-deep);
   background:#0a1416;padding:0 10px;font-size:12px;letter-spacing:.07em;color:#dff7f7;cursor:pointer}
-.chk i{width:20px;height:20px;border:2px solid #35e0e0;display:grid;place-items:center;
+.chk i{width:20px;height:20px;border:2px solid var(--acc);display:grid;place-items:center;
   font-style:normal;font-size:14px;color:#03191a;background:#0b1416}
-.chk.on i{background:#35e0e0}
+.chk.on i{background:var(--acc)}
 .formacts{display:flex;gap:6px;margin-top:4px}
 .formacts .btn{flex:1}
 .err{background:#2a0d0b;border:2px solid #6d211c;color:#ff8a80;font-size:11px;
@@ -185,29 +301,37 @@ input[type=date],input[type=time]{color-scheme:dark}
 
 /* ---------- HELP ---------- */
 .help{font-size:12px;line-height:1.65;color:#bcd8d8}
-.help h3{color:#35e0e0;font-size:11.5px;letter-spacing:.14em;margin:12px 0 5px;font-weight:bold}
+.help h3{color:var(--acc);font-size:11.5px;letter-spacing:.14em;margin:12px 0 5px;font-weight:bold}
 .help h3:first-child{margin-top:0}
-.help b{color:#ffcc33;font-weight:normal}
+.help b{color:var(--warn);font-weight:normal}
 .help code{background:#0e2224;padding:1px 4px;color:#9fe9e9}
 
 /* ---------- TALL SCREENS ---------- */
 @media (min-height:760px){ main{min-height:calc(100vh - 190px)} }
 
+/* ---------- НАСТРОЙКИ ---------- */
+.themegrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.themebtn{display:flex;align-items:center;gap:7px;border:2px solid var(--acc-deep);background:#0b1416;
+  color:#cfe8e8;font:inherit;font-size:11px;letter-spacing:.05em;padding:8px;min-height:46px;
+  cursor:pointer;text-align:left;border-radius:0}
+.themebtn i{width:16px;height:16px;display:block;border:1px solid rgba(0,0,0,.4);flex:0 0 auto}
+.themebtn.on{border-color:var(--acc);background:#0e2224}
+
 /* ---------- TABS ---------- */
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:#05090a;
-  border-top:2px solid #0e7d7d;padding-bottom:env(safe-area-inset-bottom);z-index:30}
-.tab{flex:1;appearance:none;border:0;border-right:1px solid #14494b;background:transparent;
-  color:#6d8a8a;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;
-  padding:7px 2px;min-height:58px;justify-content:center;cursor:pointer}
+  border-top:2px solid var(--acc-dim);padding-bottom:env(safe-area-inset-bottom);z-index:30}
+.tab{flex:1;appearance:none;border:0;border-right:1px solid var(--acc-deep);background:transparent;
+  color:#6d8a8a;font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 2px;min-height:64px;justify-content:center;cursor:pointer}
 .tab:last-child{border-right:0}
 .tab b{font-size:17px;line-height:1;font-weight:normal}
-.tab span{font-size:8.5px;letter-spacing:.09em}
-.tab.on{color:#35e0e0;background:#08181a}
-.tab.add{color:#ffcc33}
-.tab.on.add{color:#03191a;background:#ffcc33}
+.tab span{font-size:11px;letter-spacing:.05em;font-weight:bold}
+.tab.on{color:var(--acc);background:#08181a}
+.tab.add{color:var(--warn)}
+.tab.on.add{color:#03191a;background:var(--warn)}
 .hourhead{display:flex;justify-content:space-between;align-items:center;font-size:12px;
-  letter-spacing:.1em;color:#eaffff;margin-bottom:6px;border-bottom:1px dashed #14494b;padding-bottom:5px}
-.hourhead em{font-style:normal;color:#ffcc33;font-size:10px}
+  letter-spacing:.1em;color:#eaffff;margin-bottom:6px;border-bottom:1px dashed var(--acc-deep);padding-bottom:5px}
+.hourhead em{font-style:normal;color:var(--warn);font-size:10px}
 </style>
 </head>
 <body>
@@ -223,7 +347,7 @@ input[type=date],input[type=time]{color-scheme:dark}
   <button class="tab on" data-tab="timeline"><b>▦</b><span>ЛЕНТА</span></button>
   <button class="tab" data-tab="list"><b>≡</b><span>ЗАДАЧИ</span></button>
   <button class="tab add" data-tab="form"><b>+</b><span>НОВАЯ</span></button>
-  <button class="tab" data-tab="help"><b>?</b><span>СПРАВКА</span></button>
+  <button class="tab" data-tab="settings"><b>⚙</b><span>НАСТРОЙКИ</span></button>
 </nav>
 
 <script>
@@ -238,7 +362,7 @@ var MONTHS  = ["ЯНВ","ФЕВ","МАР","АПР","МАЙ","ИЮН","ИЮЛ","�
 var WD_S    = ["ПН","ВТ","СР","ЧТ","ПТ","СБ","ВС"];
 var WD_F    = ["ПОНЕДЕЛЬНИК","ВТОРНИК","СРЕДА","ЧЕТВЕРГ","ПЯТНИЦА","СУББОТА","ВОСКРЕСЕНЬЕ"];
 var LS_KEY  = "bios_tasks_v1";
-var APP_VER = "1.2";
+var APP_VER = "2.0";
 
 /* ---------- даты и день-индексы ---------- */
 function diFromDate(d){ return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY); }
@@ -247,7 +371,22 @@ function dateFromDi(di){ var d = new Date(di*DAY);
 function diOfTs(ts){ return diFromDate(new Date(ts)); }
 function hourKeyOfTs(ts){ var d = new Date(ts); return diFromDate(d)*24 + d.getHours(); }
 function wdIdx(di){ return (dateFromDi(di).getDay()+6)%7; }
-function weekStartDi(di){ return di - wdIdx(di); }
+function weekStartDi(di){
+  var wd = dateFromDi(di).getDay();          /* 0=вс */
+  var start = (typeof S !== "undefined" && S.weekStart === 0) ? 0 : 1;
+  var diff = (wd - start + 7) % 7;
+  return di - diff;
+}
+function weekNum(di){
+  var t = dateFromDi(di);
+  var target = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  var dayNum = (target.getDay() + 6) % 7;
+  target.setDate(target.getDate() - dayNum + 3);
+  var firstThu = new Date(target.getFullYear(), 0, 4);
+  var fDayNum = (firstThu.getDay() + 6) % 7;
+  firstThu.setDate(firstThu.getDate() - fDayNum + 3);
+  return 1 + Math.round((target - firstThu) / (7 * DAY));
+}
 function pad2(n){ return (n<10?"0":"")+n; }
 function fmtDay(di){ var d = dateFromDi(di); return pad2(d.getDate())+" "+MONTHS[d.getMonth()]; }
 function fmtDayFull(di){ var d = dateFromDi(di);
@@ -266,10 +405,17 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
 var S = {
   tasks: [],
   view: "timeline",
+  level: "weeks",      /* weeks | day */
+  panel: "weeks",      /* weeks | days  (какая панель открыта) */
+  year: null,
   mode: "day",
   cursor: todayDi(),
   selHour: null,
   zoom: false,
+  theme: "bios",
+  stripSize: "m",
+  weekStart: 1,
+  haptics: true,
   showDone: false,
   editing: null,
   form: null
@@ -282,6 +428,24 @@ function loadStore(){
     if(raw){ var o = JSON.parse(raw); if(o && Array.isArray(o.tasks)) S.tasks = o.tasks; }
   }catch(e){}
   if(!S.tasks.length) seed();
+}
+var PREFS_KEY = "bios_prefs_v1";
+function savePrefs(){
+  try{ localStorage.setItem(PREFS_KEY, JSON.stringify({
+    theme:S.theme, stripSize:S.stripSize, weekStart:S.weekStart, haptics:S.haptics,
+    showDone:S.showDone, panel:S.panel
+  })); }catch(e){}
+}
+function loadPrefs(){
+  try{
+    var o = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
+    if(o.theme) S.theme = o.theme;
+    if(o.stripSize) S.stripSize = o.stripSize;
+    if(typeof o.weekStart === "number") S.weekStart = o.weekStart;
+    if(typeof o.haptics === "boolean") S.haptics = o.haptics;
+    if(typeof o.showDone === "boolean") S.showDone = o.showDone;
+    if(o.panel) S.panel = o.panel;
+  }catch(e){}
 }
 function saveStore(){
   try{ localStorage.setItem(LS_KEY, JSON.stringify({v:1,tasks:S.tasks})); }catch(e){}
@@ -375,13 +539,14 @@ function fmtDur(t){
 /* ---------- отрисовка ---------- */
 var main = document.getElementById("main");
 function render(){
+  applyTheme(); applySize();
   document.getElementById("hcount").textContent = activeTasks().length + " ЗАДАЧ · v" + APP_VER;
   document.getElementById("hstat").innerHTML =
     WD_S[wdIdx(todayDi())]+" "+fmtDay(todayDi())+"<br><b>"+fmtTime(Date.now())+"</b>";
   if(S.view==="timeline") renderTimeline();
   else if(S.view==="list") renderList();
   else if(S.view==="form") renderForm();
-  else renderHelp();
+  else renderSettings();
   var tabs = document.querySelectorAll(".tab");
   for(var i=0;i<tabs.length;i++){
     var v = tabs[i].getAttribute("data-tab");
@@ -391,49 +556,134 @@ function render(){
 }
 
 /* ======== ЛЕНТА ======== */
+/* ================= ЛЕНТА: ГОД → НЕДЕЛИ / ДНИ → ДЕНЬ ================= */
+function yearOf(di){ return dateFromDi(di).getFullYear(); }
+
 function renderTimeline(){
   var wkStart = weekStartDi(S.cursor);
   var wk = computeWeek(wkStart);
-  var isToday = S.cursor === todayDi();
-  var html = "";
+  var html = '<div class="panel"><div class="pbody">';
 
-  html += '<div class="panel">';
-  html += '<div class="ptitle"><span>ПОЛОСА ВРЕМЕНИ</span><span>'+
-          (wk.busy? "СР.НЕД "+wk.avg.toFixed(1) : "ПУСТО")+'</span></div>';
-  html += '<div class="pbody">';
+  /* --- шапка: год --- */
+  html += '<div class="yrhead"><b>'+yearOf(S.cursor)+'</b>'+
+          '<span>'+MONTHS[dateFromDi(S.cursor).getMonth()]+' · НЕД. '+weekNum(wkStart)+'</span>'+
+          '<div class="yrmove">'+
+            '<button class="btn" data-act="yr:-1">◀</button>'+
+            '<button class="btn" data-act="today">СЕГОДНЯ</button>'+
+            '<button class="btn" data-act="yr:1">▶</button>'+
+          '</div></div>';
 
-  /* навигация */
-  html += '<div class="navrow">'+
-    '<button class="btn nbtn" data-act="prev">◀</button>'+
-    '<div class="navlab"><div class="nd1">'+WD_F[wdIdx(S.cursor)]+' '+fmtDay(S.cursor)+'</div>'+
-    '<div class="nd2">НЕДЕЛЯ '+fmtDay(wkStart)+' — '+fmtDay(wkStart+6)+'</div></div>'+
-    '<button class="btn nbtn" data-act="next">▶</button></div>';
+  if(S.level === "day"){
+    /* --- окошко дня: старые окна пропадают --- */
+    html += dayWindow(wk);
+  } else {
+    /* --- окно 1: недели года --- */
+    html += weeksAccordion(wkStart);
+    /* --- окно 2: дни выбранной недели --- */
+    html += daysAccordion(wkStart, wk);
+  }
 
-  /* переключатели */
-  html += '<div class="seg">'+
-    '<button class="btn'+(S.mode==="day"?" on":"")+'" data-act="mode-day">ДЕНЬ</button>'+
-    '<button class="btn'+(S.mode==="week"?" on":"")+'" data-act="mode-week">НЕДЕЛЯ</button>'+
-    '<button class="btn" data-act="today">СЕГОДНЯ</button>'+
-    '<button class="btn'+(S.zoom?" on":"")+'" data-act="zoom">КРУПНО</button></div>';
-
-  if(S.mode==="day") html += dayStrip(wk, isToday);
-  else html += weekStrips(wk, isToday);
-
-  html += '</div></div>';   /* panel */
-
-  /* легенда */
-  html += legendPanel(wk);
-
-  /* выбранный час */
-  if(S.mode==="day" && S.selHour!==null) html += hourPanel();
-
-  /* установка */
-  html += installBanner();
-
-  /* задачи дня */
-  html += dayTasksPanel();
-
+  html += '</div></div>';
   main.innerHTML = html;
+  if(S.level === "day" && S.selHour !== null) {
+    var hp = hourPanel();
+    main.insertAdjacentHTML("beforeend", hp);
+  }
+  if(S.level === "day") main.insertAdjacentHTML("beforeend", dayTasksPanel());
+  if(S.level === "day") main.insertAdjacentHTML("beforeend", installBanner());
+}
+
+/* ---------- окно 1: список недель года ---------- */
+function weeksAccordion(wkStart){
+  var open = (S.panel === "weeks");
+  var y = yearOf(S.cursor);
+  var cur = weekStartDi(S.cursor);
+
+  /* недели, попадающие в этот год */
+  var jan1 = diFromDate(new Date(y,0,1)), dec31 = diFromDate(new Date(y,11,31));
+  var w0 = weekStartDi(jan1), wEnd = weekStartDi(dec31);
+  var rows = "", total = 0;
+
+  var lastMonth = -1;
+  for(var ws = w0; ws <= wEnd; ws += 7){
+    var wm = dateFromDi(ws).getMonth();
+    if(wm !== lastMonth){
+      lastMonth = wm;
+      rows += '<div class="mgroup">'+MONTHS[wm]+'</div>';
+    }
+    var data = computeWeek(ws), cells = "";
+    for(var d = 0; d < 7; d++){
+      var di = ws + d, peak = data.dayPeak[di] || 0;
+      cells += '<i style="background:'+(peak>0? PALETTE[ratioIdx(data.avg? peak/data.avg : 0)] : "#0a1416")+'"></i>';
+    }
+    var act = activeTasks().filter(function(t){ return t.s <= (ws+7)*DAY-1 && t.e >= ws*DAY; }).length;
+    total += act;
+    var isCur = (ws === cur) ? " cur" : "";
+    var d1 = dateFromDi(ws), d2 = dateFromDi(ws+6);
+    rows += '<button class="wkrow'+isCur+'" data-act="week:'+ws+'">'+
+      '<div class="wkron"><b>НЕД.'+weekNum(ws)+'</b><span>'+
+      pad2(d1.getDate())+' '+MONTHS[d1.getMonth()]+' — '+pad2(d2.getDate())+' '+MONTHS[d2.getMonth()]+
+      '</span></div>'+
+      '<div class="wkrbar">'+cells+'</div>'+
+      '<div class="wkrcol"><b>'+(data.busy? data.avg.toFixed(1) : "—")+'</b><span>'+
+      (act? act+" ЗАД." : "ПУСТО")+'</span></div></button>';
+  }
+
+  return '<div class="acc'+(open?" open":" closed")+'">'+
+    '<button class="acchead" data-act="panel:weeks">'+
+      '<span class="ar">'+(open?"▼":"▶")+'</span>'+
+      '<span class="tt">НЕДЕЛИ<span class="sub"> · '+total+' ЗАДАЧ В ГОДУ</span></span>'+
+    '</button>'+
+    '<div class="accbody">'+rows+'</div></div>';
+}
+
+/* ---------- окно 2: дни недели ---------- */
+function daysAccordion(wkStart, wk){
+  var open = (S.panel === "days");
+  var rows = "";
+  for(var d = 0; d < 7; d++){
+    var di = wkStart + d, dd = dateFromDi(di);
+    var maxD = Math.max(1, wk.dayPeak[di] || 1), bars = "", cnt = 0;
+    for(var h = 0; h < 24; h++){
+      var load = wk.loads[di*24 + h] || 0;
+      if(load) cnt++;
+      var bh = load > 0 ? Math.max(14, Math.round(Math.min(1, load/maxD)*100)) : 0;
+      var col = load > 0 ? PALETTE[ratioIdx(wk.avg? load/wk.avg : 0)] : "transparent";
+      if(load) bars += '<i style="position:absolute;left:'+(h*100/24)+'%;width:'+(100/24)+
+                       '%;bottom:0;height:'+bh+'%;background:'+col+'"></i>';
+    }
+    var cls = "drow" + (di === S.cursor ? " cur":"") + (di === todayDi() ? " today":"");
+    rows += '<button class="'+cls+'" data-act="day:'+di+'">'+
+      '<div class="dron"><b>'+WD_S[d]+'</b><span>'+pad2(dd.getDate())+' '+MONTHS[dd.getMonth()]+'</span></div>'+
+      '<div class="drbar">'+bars+'</div>'+
+      '<div class="wkrcol"><b>'+(cnt? wk.dayPeak[di] : "—")+'</b><span>'+(cnt? cnt+" Ч" : "")+'</span></div>'+
+      '</button>';
+  }
+  var d1 = dateFromDi(wkStart), d2 = dateFromDi(wkStart+6);
+  return '<div class="acc'+(open?" open":" closed")+'">'+
+    '<button class="acchead" data-act="panel:days">'+
+      '<span class="ar">'+(open?"▼":"▶")+'</span>'+
+      '<span class="tt">ДНИ НЕДЕЛИ<span class="sub"> · '+pad2(d1.getDate())+' '+MONTHS[d1.getMonth()]+
+      ' — '+pad2(d2.getDate())+' '+MONTHS[d2.getMonth()]+'</span></span>'+
+    '</button>'+
+    '<div class="accbody">'+rows+'</div></div>';
+}
+
+/* ---------- окошко одного дня ---------- */
+function dayWindow(wk){
+  var isToday = (S.cursor === todayDi());
+  var d = dateFromDi(S.cursor);
+  var html = '<div class="daywin">';
+  html += '<div class="dwhead"><b>'+WD_F[wdIdx(S.cursor)]+' '+pad2(d.getDate())+' '+
+          MONTHS[d.getMonth()]+'</b><span>НЕД.'+weekNum(S.cursor)+'</span></div>';
+  html += '<div class="seg" style="margin-bottom:4px">'+
+    '<button class="btn" data-act="prev">◀</button>'+
+    '<button class="btn'+(S.zoom?" on":"")+'" data-act="zoom">КРУПНО</button>'+
+    '<button class="btn" data-act="next">▶</button></div>';
+  html += dayStrip(wk, isToday);
+  html += '</div>';
+  html += '<button class="btn pri exitbtn" data-act="exitday">ВЫХОД · К ДНЯМ НЕДЕЛИ</button>';
+  return html;
 }
 
 function dayStrip(wk, isToday){
@@ -442,10 +692,7 @@ function dayStrip(wk, isToday){
   var maxLoad = Math.max(1, wk.dayPeak[S.cursor] || 1);
   var d = dateFromDi(S.cursor);
 
-  var html = '<div class="tlmeta"><b>'+WD_S[wdIdx(S.cursor)]+' '+pad2(d.getDate())+' '+
-             MONTHS[d.getMonth()]+' '+d.getFullYear()+'</b> · МАКС. ЧАСА: '+
-             (wk.dayPeak[S.cursor]||0)+'</div>';
-  html += '<div class="tlscroll"><div class="tlinner'+(S.zoom?" zoom":"")+'">';
+  var html = '<div class="tlscroll"><div class="tlinner'+(S.zoom?" zoom":"")+'">';
 
   html += '<div class="strip"><div class="grid"></div>';
   for(h=0; h<24; h++){
@@ -515,12 +762,9 @@ function legendPanel(wk){
             '<span>'+q+'</span><em>'+CNAME[q].replace("НЕЖНО-","")+'</em></div>';
   }
   mini += '</div>';
-  return '<div class="panel"><div class="ptitle"><span>ЦВЕТ = НАГРУЗКА ÷ СРЕДНЯЯ НЕДЕЛИ</span>'+
+  return '<div class="panel"><div class="ptitle"><span>ЦВЕТ</span>'+
     '<span>'+ (wk.busy? "СР "+wk.avg.toFixed(1)+"/Ч" : "НЕТ ЗАДАЧ") +'</span></div>'+
-    '<div class="pbody">'+mini+
-    '<div class="note" style="border-top:0;padding-top:0">ВЫСОТА СТОЛБИКА = СУММА СЛОЖНОСТЕЙ В ЧАСЕ. '+
-    'ЦВЕТ = ЭТА СУММА В СРАВНЕНИИ СО СРЕДНЕЙ ЗА ЭТУ НЕДЕЛЮ. ПОДРОБНЫЕ ПОРОГИ — В СПРАВКЕ.</div>'+
-    '</div></div>';
+    '<div class="pbody">'+mini+'</div></div>';
 }
 
 function hourPanel(){
@@ -713,9 +957,7 @@ function renderForm(){
   html += '<div class="field"><div class="chk'+(f.allDay?" on":"")+'" data-act="allday">'+
     '<i>'+(f.allDay?"✕":"")+'</i><span>ВЕСЬ ДЕНЬ (00:00 → 23:59)</span></div></div>';
 
-  html += '<div class="note" style="margin:2px 0 10px">'+
-    (f.allDay? "ЗАДАЧА ЗАЙМЁТ ВЕСЬ ДЕНЬ ЦЕЛИКОМ."
-             : "ЗАДАЧА ЗАЙМЁТ ТОЛЬКО УКАЗАННЫЕ ЧАСЫ. В ЭТИ ЧАСЫ ЕЁ СЛОЖНОСТЬ СУММИРУЕТСЯ С ДРУГИМИ.")+'</div>';
+
 
   html += '<div class="formacts">'+
     (f.id? '<button class="btn dan" data-act="del:'+f.id+'">УДАЛИТЬ</button>' : '')+
@@ -767,59 +1009,93 @@ function autoFixEnd(f){
   }
 }
 
-/* ======== СПРАВКА ======== *//* ======== СПРАВКА ======== */
-function renderHelp(){
-  var html = '<div class="panel"><div class="ptitle"><span>СПРАВКА / ПРАВИЛА</span><span>v1.0</span></div>'+
-  '<div class="pbody help">'+
-  '<h3>ПОЛОСА ВРЕМЕНИ</h3>'+
-  'Горизонтальная прямая = время. Каждая клетка — <b>1 час</b>. Слева/справа свёрнута вся неделя, '+
-  'ниже — подписи часов. Кнопка <b>ДЕНЬ</b> показывает один день, <b>НЕДЕЛЯ</b> — семь полос сразу, '+
-  '<b>КРУПНО</b> растягивает часы для точного попадания пальцем.<br>'+
-  'Свайп влево/вправо по полосе — следующая/предыдущая дата. Кнопка <b>СЕГОДНЯ</b> возвращает к текущей дате.'+
+/* ======== НАСТРОЙКИ ======== */
+var THEMES = [
+  { id:"bios",   name:"БИОС",        acc:"#35e0e0", dim:"#0e7d7d", deep:"#14494b", warn:"#ffcc33", bg:"#05090a", txt:"#cfe8e8" },
+  { id:"amber",  name:"ЯНТАРЬ 90-Х", acc:"#ffb000", dim:"#8a5a00", deep:"#5c3d00", warn:"#7fd4ff", bg:"#0a0703", txt:"#f0e2c8" },
+  { id:"green",  name:"ТЕРМИНАЛ",    acc:"#4dff88", dim:"#0f6b33", deep:"#134a2a", warn:"#ffe066", bg:"#030a05", txt:"#c8f0d4" },
+  { id:"ice",    name:"ЛЁД",         acc:"#9fd4ff", dim:"#2a5b85", deep:"#1d3f5c", warn:"#ffd166", bg:"#05090f", txt:"#d6e6f5" },
+  { id:"red",    name:"КРАСНЫЙ",     acc:"#ff5a4a", dim:"#8a2318", deep:"#5c1c14", warn:"#ffcc33", bg:"#0a0505", txt:"#f2d6d2" }
+];
 
-  '<h3>КАК СКЛАДЫВАЕТСЯ СЛОЖНОСТЬ</h3>'+
-  'У каждой задачи сложность от 1 до 5. В каждом часе сложности всех задач <b>суммируются</b>. '+
-  'Пример: с 15:00 до 24:00 стоят 3 задачи сложности 5 → нагрузка участка = 3 × 5 = <b>15</b>. '+
-  'Задачи могут накладываться друг на друга — нагрузка растёт.'+
+function applySize(){
+  var h = S.stripSize === "s" ? 52 : S.stripSize === "l" ? 116 : 78;
+  document.documentElement.style.setProperty("--stripH", h + "px");
+}
+function applyTheme(){
+  var t = THEMES.filter(function(x){ return x.id === S.theme; })[0] || THEMES[0];
+  var r = document.documentElement.style;
+  r.setProperty("--acc", t.acc);
+  r.setProperty("--acc-dim", t.dim);
+  r.setProperty("--acc-deep", t.deep);
+  r.setProperty("--warn", t.warn);
+  r.setProperty("--bg", t.bg);
+  r.setProperty("--txt", t.txt);
+  var meta = document.querySelector('meta[name=theme-color]');
+  if(meta) meta.setAttribute("content", t.bg);
+}
 
-  '<h3>ЦВЕТ УЧАСТКА</h3>'+
-  'Считается средняя нагрузка за неделю (среднее по занятым часам этой недели). '+
-  'Затем нагрузка участка делится на эту среднюю и получается коэффициент:<br>'+
-  '<span style="color:#7fd4ff">1 НЕЖНО-ГОЛУБОЙ</span> — ниже 0.65 · '+
-  '<span style="color:#39d353">2 ЗЕЛЁНЫЙ</span> — 0.65–1.15 · '+
-  '<span style="color:#ffe066">3 ЖЁЛТЫЙ</span> — 1.15–1.80 · '+
-  '<span style="color:#ff8c1a">4 ОРАНЖЕВЫЙ</span> — 1.80–2.60 · '+
-  '<span style="color:#ff3b30">5 КРАСНЫЙ</span> — выше 2.60.<br>'+
-  'У каждой недели своя средняя, поэтому одна и та же нагрузка в разные недели красится по-разному.'+
+function renderSettings(){
+  var html = '<div class="panel"><div class="ptitle"><span>НАСТРОЙКИ</span><span>v'+APP_VER+'</span></div>'+
+  '<div class="pbody">';
 
-  '<h3>ЗАДАЧИ</h3>'+
-  'Тап по часу — список задач этого часа и кнопка «+ ЗАДАЧА НА ЭТОТ ЧАС». '+
-  'Тап по задаче — изменение. «✓» — выполнено (выполненные не влияют на полосу), «✕» — удалить.'+
-  'Срок задаётся от дня/часа до дня/часа, либо «ВЕСЬ ДЕНЬ».'+
+  /* тема */
+  html += '<div class="field"><div class="lab">ЦВЕТ ИНТЕРФЕЙСА</div><div class="themegrid">';
+  THEMES.forEach(function(t){
+    html += '<button class="themebtn'+(S.theme===t.id?" on":"")+'" data-act="theme:'+t.id+'">'+
+      '<i style="background:'+t.acc+'"></i><span>'+t.name+'</span></button>';
+  });
+  html += '</div></div>';
 
-  '<h3>УСТАНОВКА НА ANDROID</h3>'+
-  'ИМЯ ПРИЛОЖЕНИЯ В ТЕЛЕФОНЕ: <b>ЗАДАЧИ</b> (ПОЛНОЕ: TASK-BIOS — МОИ ЗАДАЧИ). '+
-  'ЕСЛИ ПОИСК В ТЕЛЕФОНЕ НЕ НАХОДИТ — ИЩИТЕ ПО СЛОВУ «ЗАДАЧИ».<br>'+
-  'Откройте приложение в Chrome → меню (⋮) → <b>Добавить на главный экран</b> / '+
-  '<b>Установить приложение</b>. Дальше оно открывается как обычное приложение и работает офлайн.'+
+  /* размер полосы */
+  html += '<div class="field"><div class="lab">ВЫСОТА ПОЛОСЫ ВРЕМЕНИ</div><div class="seg">'+
+    '<button class="btn'+(S.stripSize==="s"?" on":"")+'" data-act="strip:s">НИЗКАЯ</button>'+
+    '<button class="btn'+(S.stripSize==="m"?" on":"")+'" data-act="strip:m">ОБЫЧНАЯ</button>'+
+    '<button class="btn'+(S.stripSize==="l"?" on":"")+'" data-act="strip:l">ВЫСОКАЯ</button>'+
+    '</div></div>';
 
-  '<h3>ОБНОВЛЕНИЯ</h3>'+
-  'ВЕРСИЯ <b>'+APP_VER+'</b>. Приложение само подтягивает свежие файлы с сайта при каждом открытии. '+
-  'Если после правок на GitHub изменений не видно — нажмите <b>ОЧИСТИТЬ КЭШ</b> и откройте заново.'+
-  '<div class="formacts" style="margin-top:8px">'+
-  '<button class="btn" data-act="refresh">ОБНОВИТЬ</button>'+
-  '<button class="btn" data-act="clearcache">ОЧИСТИТЬ КЭШ</button></div>'+
+  /* начало недели */
+  html += '<div class="field"><div class="lab">НАЧАЛО НЕДЕЛИ</div><div class="seg">'+
+    '<button class="btn'+(S.weekStart===1?" on":"")+'" data-act="wkstart:1">ПОНЕДЕЛЬНИК</button>'+
+    '<button class="btn'+(S.weekStart===0?" on":"")+'" data-act="wkstart:0">ВОСКРЕСЕНЬЕ</button>'+
+    '</div></div>';
 
-  '<h3>ДАННЫЕ</h3>'+
-  'Всё хранится в памяти телефона, без интернета и аккаунтов. Делайте резервную копию.'+
-  '<div class="formacts" style="margin-top:10px">'+
-  '<button class="btn" data-act="export">ЭКСПОРТ</button>'+
-  '<button class="btn" data-act="import">ИМПОРТ</button>'+
-  '<button class="btn" data-act="seed">ПРИМЕРЫ</button>'+
-  '<button class="btn dan" data-act="wipe">ОЧИСТИТЬ</button></div>'+
-  '<input type="file" id="filein" accept="application/json,.json" style="display:none">'+
-  '</div></div>';
+  /* показывать выполненные */
+  html += '<div class="field"><div class="chk'+(S.showDone?" on":"")+'" data-act="toggledone">'+
+    '<i>'+(S.showDone?"✕":"")+'</i><span>ПОКАЗЫВАТЬ ВЫПОЛНЕННЫЕ</span></div></div>';
+
+  /* вибро */
+  html += '<div class="field"><div class="chk'+(S.haptics?" on":"")+'" data-act="haptics">'+
+    '<i>'+(S.haptics?"✕":"")+'</i><span>ВИБРАЦИЯ ПРИ НАЖАТИИ</span></div></div>';
+
+  /* установка */
+  if(!IS_STANDALONE){
+    html += '<div class="field"><div class="lab">ПРИЛОЖЕНИЕ</div>'+
+      '<button class="btn pri wide" data-act="install">УСТАНОВИТЬ НА РАБОЧИЙ СТОЛ</button></div>';
+  }
+
+  /* данные */
+  html += '<div class="field"><div class="lab">ДАННЫЕ</div><div class="formacts">'+
+    '<button class="btn" data-act="export">ЭКСПОРТ</button>'+
+    '<button class="btn" data-act="import">ИМПОРТ</button>'+
+    '<button class="btn" data-act="seed">ПРИМЕРЫ</button>'+
+    '<button class="btn dan" data-act="wipe">ОЧИСТИТЬ</button></div></div>';
+
+  /* обновление */
+  html += '<div class="field"><div class="lab">ОБНОВЛЕНИЕ</div><div class="formacts">'+
+    '<button class="btn" data-act="refresh">ОБНОВИТЬ</button>'+
+    '<button class="btn" data-act="clearcache">ОЧИСТИТЬ КЭШ</button></div></div>';
+
+  /* справка */
+  html += '<div class="field"><div class="lab">СПРАВКА</div><div class="help" style="font-size:11.5px;line-height:1.5">'+
+    'НЕДЕЛИ → ДНИ НЕДЕЛИ → ДЕНЬ. В ДНЕ КЛЕТКА = 1 ЧАС, ВЫСОТА = СУММА СЛОЖНОСТЕЙ В ЭТОТ ЧАС, '+
+    'ЦВЕТ = ЭТА СУММА ÷ СРЕДНЯЯ НАГРУЗКА НЕДЕЛИ (1 ГОЛУБОЙ … 5 КРАСНЫЙ).'+
+    '</div></div>';
+
+  html += '<input type="file" id="filein" accept="application/json,.json" style="display:none">';
+  html += '</div></div>';
   main.innerHTML = html;
+
   var fi = document.getElementById("filein");
   fi.addEventListener("change", function(ev){
     var file = ev.target.files && ev.target.files[0]; if(!file) return;
@@ -838,7 +1114,7 @@ function renderHelp(){
 }
 
 /* ======== СОБЫТИЯ ======== */
-function buzz(){ try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){} }
+function buzz(){ try{ if(S.haptics && navigator.vibrate) navigator.vibrate(8); }catch(e){} }
 
 document.querySelector("nav.tabs").addEventListener("click", function(e){
   var b = e.target.closest(".tab"); if(!b) return;
@@ -858,8 +1134,23 @@ main.addEventListener("click", function(e){
   switch(p[0]){
     case "prev": step(-1); return;
     case "next": step(1); return;
-    case "mode-day": S.mode="day"; S.selHour=null; render(); return;
-    case "mode-week": S.mode="week"; S.selHour=null; render(); return;
+    case "panel":
+      if(p[1] === "days" && S.panel === "weeks"){ S.panel = "days"; }
+      else if(p[1] === "days"){ S.panel = "weeks"; }
+      else { S.panel = "weeks"; }
+      S.level = "weeks";
+      render(); return;
+    case "week":
+      S.cursor = +p[1]; S.panel = "days"; S.level = "weeks"; S.selHour = null; render(); return;
+    case "yr": {
+      var y = yearOf(S.cursor) + (+p[1]);
+      var dd = dateFromDi(S.cursor);
+      var day = Math.min(dd.getDate(), daysInMonth(y, dd.getMonth()));
+      S.cursor = diFromDate(new Date(y, dd.getMonth(), day));
+      render(); return;
+    }
+    case "exitday":
+      S.level = "weeks"; S.panel = "days"; S.selHour = null; render(); return;
     case "today": S.cursor=todayDi(); render(); return;
     case "zoom": S.zoom=!S.zoom; render(); return;
     case "hour":
@@ -871,11 +1162,11 @@ main.addEventListener("click", function(e){
           if(cell) sc.scrollLeft = cell.offsetLeft - sc.clientWidth/2 + cell.offsetWidth/2; }
       }
       return;
-    case "day": S.cursor = +p[1]; S.mode="day"; S.selHour=null; render(); return;
+    case "day": S.cursor = +p[1]; S.level="day"; S.selHour=null; render(); return;
     case "edit": var t=byId(p[1]); if(t) openForm(t); return;
     case "del": delTask(p[1]); return;
     case "done": toggleDone(p[1]); return;
-    case "toggledone": S.showDone=!S.showDone; render(); return;
+    case "toggledone": S.showDone=!S.showDone; savePrefs(); render(); return;
     case "newat":
       openForm(null, { sIso:isoDate(S.cursor), eIso:isoDate(S.cursor),
         sTime: S.selHour!==null? pad(S.selHour)+":00" : "09:00",
@@ -906,6 +1197,13 @@ main.addEventListener("click", function(e){
     case "cancel": S.form=null; S.editing=null; S.view="timeline"; render(); return;
     case "export": exportJSON(); return;
     case "import": document.getElementById("filein").click(); return;
+    case "theme": S.theme = p[1]; savePrefs(); applyTheme(); render(); return;
+    case "strip": S.stripSize = p[1]; savePrefs(); render(); return;
+    case "wkstart": S.weekStart = +p[1]; savePrefs(); render(); return;
+    case "haptics": S.haptics = !S.haptics; savePrefs(); render(); return;
+    case "hideinstall":
+      try{ localStorage.setItem("bios_install_hide","1"); }catch(e){}
+      render(); return;
     case "install":
       if(installEvt){
         installEvt.prompt();
@@ -931,7 +1229,7 @@ main.addEventListener("click", function(e){
 });
 
 function step(dir){
-  if(S.mode==="day") S.cursor += dir;
+  if(S.level === "day") S.cursor += dir;
   else S.cursor += 7*dir;
   S.selHour = null;
   render();
@@ -975,7 +1273,7 @@ function saveForm(){
   }
   saveStore();
   S.cursor = diOfTs(s);
-  S.mode = "day";
+  S.level = "day"; S.panel = "days";
   S.selHour = new Date(s).getHours();
   S.form = null; S.editing = null; S.err = "";
   S.view = "timeline";
@@ -1044,18 +1342,17 @@ var IS_STANDALONE = (window.matchMedia && window.matchMedia("(display-mode: stan
 
 function installBanner(){
   if(IS_STANDALONE) return "";
+  try{ if(localStorage.getItem("bios_install_hide")==="1") return ""; }catch(e){}
   if(installEvt){
     return '<div class="panel"><div class="ptitle"><span>УСТАНОВИТЬ ПРИЛОЖЕНИЕ</span><span>ANDROID</span></div>'+
-      '<div class="pbody"><div class="note" style="border:0;padding:0;margin-bottom:8px">'+
-      'Добавьте на рабочий стол: приложение откроется на весь экран и будет работать без интернета.</div>'+
-      '<button class="btn pri wide" data-act="install">УСТАНОВИТЬ</button></div></div>';
+      '<div class="pbody"><div class="formacts">'+
+      '<button class="btn pri" style="flex:2" data-act="install">УСТАНОВИТЬ</button>'+
+      '<button class="btn" data-act="hideinstall">СКРЫТЬ</button></div></div></div>';
   }
   return '<div class="panel"><div class="ptitle"><span>УСТАНОВИТЬ ПРИЛОЖЕНИЕ</span><span>ANDROID</span></div>'+
-    '<div class="pbody"><div class="note" style="border:0;padding:0;margin-bottom:8px">'+
-    'ИЩИТЕ В ТЕЛЕФОНЕ ПО НАЗВАНИЮ <b>ЗАДАЧИ</b> ИЛИ <b>TASK-BIOS</b>.<br>'+
-    'CHROME: МЕНЮ ⋮ → «УСТАНОВИТЬ ПРИЛОЖЕНИЕ».<br>'+
-    'FIREFOX: МЕНЮ ⋮ → «УСТАНОВИТЬ».</div>'+
-    '<button class="btn wide" data-act="install">ПОКАЗАТЬ ПОДСКАЗКУ</button></div></div>';
+    '<div class="pbody"><div class="formacts">'+
+    '<button class="btn pri" style="flex:2" data-act="install">УСТАНОВИТЬ</button>'+
+    '<button class="btn" data-act="hideinstall">СКРЫТЬ</button></div></div></div>';
 }
 
 /* PWA */
@@ -1086,6 +1383,7 @@ if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
 
 /* старт */
 loadStore();
+loadPrefs();
 render();
 </script>
 </body>

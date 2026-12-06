@@ -7,7 +7,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>TASK-BIOS</title>
+<meta name="application-name" content="ЗАДАЧИ · TASK-BIOS">
+<meta name="apple-mobile-web-app-title" content="ЗАДАЧИ">
+<title>ЗАДАЧИ · TASK-BIOS</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -236,7 +238,7 @@ var MONTHS  = ["ЯНВ","ФЕВ","МАР","АПР","МАЙ","ИЮН","ИЮЛ","�
 var WD_S    = ["ПН","ВТ","СР","ЧТ","ПТ","СБ","ВС"];
 var WD_F    = ["ПОНЕДЕЛЬНИК","ВТОРНИК","СРЕДА","ЧЕТВЕРГ","ПЯТНИЦА","СУББОТА","ВОСКРЕСЕНЬЕ"];
 var LS_KEY  = "bios_tasks_v1";
-var APP_VER = "1.1";
+var APP_VER = "1.2";
 
 /* ---------- даты и день-индексы ---------- */
 function diFromDate(d){ return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY); }
@@ -424,6 +426,9 @@ function renderTimeline(){
 
   /* выбранный час */
   if(S.mode==="day" && S.selHour!==null) html += hourPanel();
+
+  /* установка */
+  html += installBanner();
 
   /* задачи дня */
   html += dayTasksPanel();
@@ -793,6 +798,8 @@ function renderHelp(){
   'Срок задаётся от дня/часа до дня/часа, либо «ВЕСЬ ДЕНЬ».'+
 
   '<h3>УСТАНОВКА НА ANDROID</h3>'+
+  'ИМЯ ПРИЛОЖЕНИЯ В ТЕЛЕФОНЕ: <b>ЗАДАЧИ</b> (ПОЛНОЕ: TASK-BIOS — МОИ ЗАДАЧИ). '+
+  'ЕСЛИ ПОИСК В ТЕЛЕФОНЕ НЕ НАХОДИТ — ИЩИТЕ ПО СЛОВУ «ЗАДАЧИ».<br>'+
   'Откройте приложение в Chrome → меню (⋮) → <b>Добавить на главный экран</b> / '+
   '<b>Установить приложение</b>. Дальше оно открывается как обычное приложение и работает офлайн.'+
 
@@ -899,6 +906,15 @@ main.addEventListener("click", function(e){
     case "cancel": S.form=null; S.editing=null; S.view="timeline"; render(); return;
     case "export": exportJSON(); return;
     case "import": document.getElementById("filein").click(); return;
+    case "install":
+      if(installEvt){
+        installEvt.prompt();
+        installEvt.userChoice && installEvt.userChoice.then(function(){ installEvt = null; render(); });
+      } else {
+        alert("CHROME: МЕНЮ ⋮ → «УСТАНОВИТЬ ПРИЛОЖЕНИЕ»\n\nFIREFOX: МЕНЮ ⋮ → «УСТАНОВИТЬ»\n\n"+
+              "ЕСЛИ ИКОНКА УЖЕ ЕСТЬ — ИЩИТЕ В ТЕЛЕФОНЕ ПО НАЗВАНИЮ\n«ЗАДАЧИ» ИЛИ «TASK-BIOS».");
+      }
+      return;
     case "refresh":
       clearAppCache(true);
       return;
@@ -1015,6 +1031,32 @@ setInterval(function(){
   document.getElementById("hstat").innerHTML =
     WD_S[wdIdx(todayDi())]+" "+fmtDay(todayDi())+"<br><b>"+fmtTime(Date.now())+"</b>";
 }, 20000);
+
+/* ---------- установка как приложение ---------- */
+var installEvt = null;
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault(); installEvt = e; render();          /* показать кнопку */
+});
+window.addEventListener("appinstalled", function(){ installEvt = null; render(); });
+
+var IS_STANDALONE = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+                    || window.navigator.standalone === true;
+
+function installBanner(){
+  if(IS_STANDALONE) return "";
+  if(installEvt){
+    return '<div class="panel"><div class="ptitle"><span>УСТАНОВИТЬ ПРИЛОЖЕНИЕ</span><span>ANDROID</span></div>'+
+      '<div class="pbody"><div class="note" style="border:0;padding:0;margin-bottom:8px">'+
+      'Добавьте на рабочий стол: приложение откроется на весь экран и будет работать без интернета.</div>'+
+      '<button class="btn pri wide" data-act="install">УСТАНОВИТЬ</button></div></div>';
+  }
+  return '<div class="panel"><div class="ptitle"><span>УСТАНОВИТЬ ПРИЛОЖЕНИЕ</span><span>ANDROID</span></div>'+
+    '<div class="pbody"><div class="note" style="border:0;padding:0;margin-bottom:8px">'+
+    'ИЩИТЕ В ТЕЛЕФОНЕ ПО НАЗВАНИЮ <b>ЗАДАЧИ</b> ИЛИ <b>TASK-BIOS</b>.<br>'+
+    'CHROME: МЕНЮ ⋮ → «УСТАНОВИТЬ ПРИЛОЖЕНИЕ».<br>'+
+    'FIREFOX: МЕНЮ ⋮ → «УСТАНОВИТЬ».</div>'+
+    '<button class="btn wide" data-act="install">ПОКАЗАТЬ ПОДСКАЗКУ</button></div></div>';
+}
 
 /* PWA */
 if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){

@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05090a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>TASK-BIOS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#05090a;color:#cfe8e8;
+  font-family:"Courier New",ui-monospace,"DejaVu Sans Mono",monospace;font-size:15px;line-height:1.3}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom));
+  background-image:repeating-linear-gradient(0deg,rgba(53,224,224,.025) 0 1px,transparent 1px 3px)}
+h1,h2,h3,p{margin:0;font-weight:normal}
+button{font-family:inherit}
+
+/* ---------- HEADER ---------- */
+.top{position:sticky;top:0;z-index:20;background:#05090a;border-bottom:2px solid #0e7d7d;
+  padding:calc(6px + env(safe-area-inset-top)) 10px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.brand{font-weight:bold;letter-spacing:.14em;color:#35e0e0;font-size:16px;
+  text-shadow:0 0 8px rgba(53,224,224,.55)}
+.brand i{font-style:normal;color:#ffcc33}
+.v{display:block;color:#5b7777;font-size:9px;letter-spacing:.14em;text-shadow:none}
+.hstat{font-size:10px;color:#6d8a8a;text-align:right;line-height:1.4;letter-spacing:.06em}
+.hstat b{color:#ffcc33;font-weight:normal}
+
+main{padding:10px 8px 20px;max-width:640px;margin:0 auto}
+
+/* ---------- PANEL ---------- */
+.panel{border:2px solid #14494b;background:#070d0e;margin-bottom:10px;position:relative}
+.panel::before{content:"";position:absolute;inset:2px;border:1px solid #0b2426;pointer-events:none}
+.ptitle{background:#0e7d7d;color:#03191a;font-size:11px;font-weight:bold;letter-spacing:.14em;
+  padding:4px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;
+  border-bottom:2px solid #14494b}
+.ptitle span:last-child{color:#04302f;font-weight:normal}
+.pbody{padding:9px 8px;position:relative}
+
+/* ---------- BUTTONS ---------- */
+.btn{appearance:none;border:2px solid #14494b;background:#0b1416;color:#9fd8d8;
+  font:inherit;font-size:12px;letter-spacing:.07em;padding:6px 10px;min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;text-transform:uppercase;
+  border-radius:0;cursor:pointer;transition:background .08s,color .08s}
+.btn:active{background:#14494b;color:#eaffff}
+.btn.on{background:#35e0e0;border-color:#35e0e0;color:#04191a;font-weight:bold}
+.btn.pri{background:#0e7d7d;border-color:#35e0e0;color:#eaffff}
+.btn.pri:active{background:#35e0e0;color:#04191a}
+.btn.dan{border-color:#6d211c;color:#ff8a80}
+.btn.dan:active{background:#6d211c;color:#fff}
+.btn.wide{width:100%}
+.btn.nbtn{min-width:46px;font-size:16px;padding:0 6px;color:#35e0e0}
+.btn:disabled{opacity:.35}
+
+/* ---------- NAV ROW ---------- */
+.navrow{display:flex;align-items:stretch;gap:6px;margin-bottom:8px}
+.navlab{flex:1;text-align:center;border:2px dashed #14494b;padding:4px;min-height:46px;
+  display:flex;flex-direction:column;justify-content:center}
+.nd1{font-size:14px;color:#eaffff;letter-spacing:.08em}
+.nd2{font-size:9.5px;color:#6d8a8a;letter-spacing:.08em;margin-top:2px}
+.seg{display:flex;gap:4px;margin-bottom:9px;flex-wrap:wrap}
+.seg .btn{flex:1 1 0;min-width:64px}
+
+/* ---------- TIMELINE ---------- */
+.tlscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:0 -9px;padding:0 9px}
+.tlinner{min-width:100%}
+.tlinner.zoom{width:924px;min-width:924px}
+
+.daterow{display:flex;height:14px;font-size:8.5px;color:#3f5c5c;letter-spacing:.03em;margin-bottom:2px}
+.daterow span{flex:1 1 0;min-width:0;padding-left:2px;border-left:1px solid #14494b;overflow:hidden;white-space:nowrap}
+.daterow span:first-child{border-left:0}
+.daterow.zoomrow span{flex:0 0 114px}
+
+.tlmeta{font-size:9px;letter-spacing:.12em;color:#7ea2a2;margin-bottom:3px}
+.tlmeta b{color:#eaffff;font-weight:normal}
+.strip{display:flex;height:78px;border:2px solid #14494b;background:#080f10;position:relative}
+.strip .grid{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,transparent 0,transparent 24%,#0d1c1e 24.5%,transparent 25%,
+  transparent 49%,#0d1c1e 49.5%,transparent 50%,transparent 74%,#0d1c1e 74.5%,transparent 75%)}
+.cell{flex:1 1 0;min-width:0;position:relative;border-right:1px solid #0a1416;
+  display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;cursor:pointer}
+.cell:last-child{border-right:0}
+.cell.empty{background:repeating-linear-gradient(135deg,#0a1113 0 4px,#0c1517 4px 8px)}
+.cell{background:#080f10}
+.cell.sel{outline:2px solid #ffffff;outline-offset:-2px;z-index:3}
+.cell.now{border-top:3px solid #ffcc33}
+
+.cell .fill{position:absolute;left:0;right:0;bottom:0;display:block;border-top:2px solid rgba(255,255,255,.55)}
+.cell .cnum{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:9px;
+  color:#04191a;font-weight:bold;pointer-events:none;text-shadow:0 0 3px rgba(255,255,255,.35)}
+.cell.zoomcell{flex:0 0 38px}
+
+.hrow{display:flex;height:15px;margin-top:1px;font-size:9px;color:#7ea2a2}
+.hrow .hc{flex:1 1 0;min-width:0;text-align:left;padding-left:2px;line-height:15px;
+  border-left:1px solid #123033;overflow:hidden}
+.hrow .hc.small{color:#2f4747;text-align:center;padding:0;font-size:8px;letter-spacing:-1px}
+.hrow .hc:first-child{border-left:0}
+.hrow .hc.now{color:#ffcc33;border-left-color:#ffcc33;font-weight:bold}
+.hrow .hc.zoomcell{flex:0 0 38px}
+
+/* ---------- WEEK ROWS ---------- */
+.wrow{display:flex;align-items:stretch;gap:5px;margin-bottom:3px}
+.dlabel{flex:0 0 46px;font-size:9.5px;color:#8fb8b8;display:flex;flex-direction:column;
+  justify-content:center;line-height:1.15;letter-spacing:.02em;cursor:pointer}
+.dlabel b{font-size:11px;color:#eaffff;font-weight:normal}
+.dlabel.cur b{color:#ffcc33}
+.dlabel.cur{background:#0b1a1c}
+.dlabel .tdy{color:#ffcc33 !important}
+.wstrip{flex:1;display:flex;height:32px;border:1px solid #14494b;background:#080f10;min-width:0;position:relative}
+.wcell{flex:1 1 0;min-width:0;border-right:1px solid #0a1416;position:relative;overflow:hidden}
+.wcell .wfill{position:absolute;left:0;right:0;bottom:0;display:block}
+.wcell:last-child{border-right:0}
+.wcell.empty{background:#0b1314}
+
+/* ---------- LEGEND ---------- */
+.mini{display:flex;border:2px solid #14494b;height:26px;margin-bottom:6px}
+.mseg{flex:1;display:flex;align-items:center;gap:3px;padding-left:3px;min-width:0;overflow:hidden}
+.mseg em{font-style:normal;font-size:7.5px;color:#5b7777;letter-spacing:0;overflow:hidden}
+.mseg i{width:10px;height:16px;display:block;border:1px solid rgba(0,0,0,.4)}
+.mseg span{font-size:10px;color:#9fd8d8}
+.legend{display:flex;flex-direction:column;gap:5px}
+.lg{display:flex;align-items:center;gap:8px;font-size:10.5px;color:#a9cccc;letter-spacing:.04em}
+.lg i{width:26px;height:14px;display:block;border:1px solid rgba(0,0,0,.5)}
+.lg em{font-style:normal;color:#5b7777;margin-left:auto;font-size:9.5px}
+.note{font-size:9.5px;color:#5b7777;letter-spacing:.03em;line-height:1.5;
+  border-top:1px solid #123033;padding-top:6px;margin-top:2px}
+
+/* ---------- CARDS ---------- */
+.card{border-left:7px solid #333;background:#0a1113;border-top:1px solid #12282a;
+  padding:8px 8px 8px 9px;display:flex;gap:8px;align-items:center;margin-bottom:5px;cursor:pointer}
+.card:active{background:#102022}
+.card.done{opacity:.45}
+.card.done .ctitle{text-decoration:line-through}
+.cx{flex:0 0 30px;height:30px;display:grid;place-items:center;font-weight:bold;
+  color:#03191a;font-size:15px;border:1px solid rgba(0,0,0,.45)}
+.cinfo{flex:1;min-width:0}
+.ctitle{font-size:13.5px;color:#e6fbfb;word-break:break-word;letter-spacing:.02em}
+.cmeta{font-size:10px;color:#7ea2a2;margin-top:3px;letter-spacing:.04em}
+.cacts{display:flex;gap:4px}
+.cacts button{min-width:34px;min-height:34px;border:1px solid #14494b;background:#0b1416;
+  color:#9fd8d8;font-size:14px;padding:0}
+.cacts button:active{background:#14494b}
+.grouph{font-size:10px;letter-spacing:.14em;color:#0e7d7d;margin:12px 2px 5px;
+  border-bottom:1px solid #123033;padding-bottom:3px;display:flex;justify-content:space-between}
+.grouph:first-child{margin-top:2px}
+.empty-note{color:#5b7777;font-size:11px;text-align:center;padding:16px 8px;letter-spacing:.06em}
+
+/* ---------- FORM ---------- */
+.field{margin-bottom:11px}
+.lab{font-size:10px;letter-spacing:.13em;color:#6d8a8a;margin-bottom:4px}
+input[type=text],input[type=date],input[type=time]{width:100%;background:#0a1416;
+  border:2px solid #14494b;color:#dff7f7;font:inherit;font-size:16px;padding:9px;
+  min-height:48px;border-radius:0;appearance:none}
+input:focus{outline:none;border-color:#35e0e0;background:#0d1a1c}
+input[type=date],input[type=time]{color-scheme:dark}
+.pick{display:flex;gap:5px;margin-bottom:5px}
+.sb{flex:1 1 0;min-width:0;background-color:#0a1416;border:2px solid #14494b;color:#dff7f7;
+  font:inherit;font-size:16px;padding:9px 2px;min-height:54px;border-radius:0;appearance:none;
+  text-align:center;text-align-last:center;color-scheme:dark}
+.sb:focus{outline:none;border-color:#35e0e0;background-color:#0e1c1e}
+.sb option{background:#0a1416;color:#dff7f7;font-size:16px}
+.colon{line-height:54px;color:#7fd4ff;font-size:18px;flex:0 0 auto}
+.two{display:flex;gap:6px}
+.two>*{flex:1;min-width:0}
+.cpick{display:flex;gap:5px}
+.cpick button{flex:1;min-height:52px;border:2px solid #14494b;background:#0b1416;
+  font:inherit;font-size:19px;font-weight:bold;padding:0;border-radius:0;color:#e6fbfb}
+.cpick button.on{color:#03191a;border-color:#fff}
+.snip{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.snip .btn{flex:1 1 0;min-height:38px;font-size:10.5px;padding:4px 5px;min-width:56px}
+.chk{display:flex;align-items:center;gap:9px;min-height:48px;border:2px solid #14494b;
+  background:#0a1416;padding:0 10px;font-size:12px;letter-spacing:.07em;color:#dff7f7;cursor:pointer}
+.chk i{width:20px;height:20px;border:2px solid #35e0e0;display:grid;place-items:center;
+  font-style:normal;font-size:14px;color:#03191a;background:#0b1416}
+.chk.on i{background:#35e0e0}
+.formacts{display:flex;gap:6px;margin-top:4px}
+.formacts .btn{flex:1}
+.err{background:#2a0d0b;border:2px solid #6d211c;color:#ff8a80;font-size:11px;
+  padding:8px;margin-bottom:9px;letter-spacing:.05em}
+
+/* ---------- HELP ---------- */
+.help{font-size:12px;line-height:1.65;color:#bcd8d8}
+.help h3{color:#35e0e0;font-size:11.5px;letter-spacing:.14em;margin:12px 0 5px;font-weight:bold}
+.help h3:first-child{margin-top:0}
+.help b{color:#ffcc33;font-weight:normal}
+.help code{background:#0e2224;padding:1px 4px;color:#9fe9e9}
+
+/* ---------- TALL SCREENS ---------- */
+@media (min-height:760px){ main{min-height:calc(100vh - 190px)} }
+
+/* ---------- TABS ---------- */
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:#05090a;
+  border-top:2px solid #0e7d7d;padding-bottom:env(safe-area-inset-bottom);z-index:30}
+.tab{flex:1;appearance:none;border:0;border-right:1px solid #14494b;background:transparent;
+  color:#6d8a8a;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:7px 2px;min-height:58px;justify-content:center;cursor:pointer}
+.tab:last-child{border-right:0}
+.tab b{font-size:17px;line-height:1;font-weight:normal}
+.tab span{font-size:8.5px;letter-spacing:.09em}
+.tab.on{color:#35e0e0;background:#08181a}
+.tab.add{color:#ffcc33}
+.tab.on.add{color:#03191a;background:#ffcc33}
+.hourhead{display:flex;justify-content:space-between;align-items:center;font-size:12px;
+  letter-spacing:.1em;color:#eaffff;margin-bottom:6px;border-bottom:1px dashed #14494b;padding-bottom:5px}
+.hourhead em{font-style:normal;color:#ffcc33;font-size:10px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">TASK<i>-</i>BIOS<span class="v" id="hcount">0 ЗАДАЧ</span></div>
+  <div class="hstat" id="hstat"></div>
+</header>
+
+<main id="main"></main>
+
+<nav class="tabs">
+  <button class="tab on" data-tab="timeline"><b>▦</b><span>ЛЕНТА</span></button>
+  <button class="tab" data-tab="list"><b>≡</b><span>ЗАДАЧИ</span></button>
+  <button class="tab add" data-tab="form"><b>+</b><span>НОВАЯ</span></button>
+  <button class="tab" data-tab="help"><b>?</b><span>СПРАВКА</span></button>
+</nav>
+
+<script>
+"use strict";
+/* =========================================================
+   TASK-BIOS — простое приложение задач с полосой времени
+   ========================================================= */
+var HOUR = 3600000, DAY = 86400000;
+var PALETTE = {1:"#7fd4ff",2:"#39d353",3:"#ffe066",4:"#ff8c1a",5:"#ff3b30"};
+var CNAME   = {1:"НЕЖНО-ГОЛУБОЙ",2:"ЗЕЛЁНЫЙ",3:"ЖЁЛТЫЙ",4:"ОРАНЖЕВЫЙ",5:"КРАСНЫЙ"};
+var MONTHS  = ["ЯНВ","ФЕВ","МАР","АПР","МАЙ","ИЮН","ИЮЛ","АВГ","СЕН","ОКТ","НОЯ","ДЕК"];
+var WD_S    = ["ПН","ВТ","СР","ЧТ","ПТ","СБ","ВС"];
+var WD_F    = ["ПОНЕДЕЛЬНИК","ВТОРНИК","СРЕДА","ЧЕТВЕРГ","ПЯТНИЦА","СУББОТА","ВОСКРЕСЕНЬЕ"];
+var LS_KEY  = "bios_tasks_v1";
+var APP_VER = "1.1";
+
+/* ---------- даты и день-индексы ---------- */
+function diFromDate(d){ return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY); }
+function dateFromDi(di){ var d = new Date(di*DAY);
+  return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()); }
+function diOfTs(ts){ return diFromDate(new Date(ts)); }
+function hourKeyOfTs(ts){ var d = new Date(ts); return diFromDate(d)*24 + d.getHours(); }
+function wdIdx(di){ return (dateFromDi(di).getDay()+6)%7; }
+function weekStartDi(di){ return di - wdIdx(di); }
+function pad2(n){ return (n<10?"0":"")+n; }
+function fmtDay(di){ var d = dateFromDi(di); return pad2(d.getDate())+" "+MONTHS[d.getMonth()]; }
+function fmtDayFull(di){ var d = dateFromDi(di);
+  return pad2(d.getDate())+" "+MONTHS[d.getMonth()]+" "+d.getFullYear(); }
+function fmtTime(ts){ var d = new Date(ts); return pad2(d.getHours())+":"+pad2(d.getMinutes()); }
+function isoDate(di){ var d = dateFromDi(di); return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate()); }
+function tsFromParts(dateStr,timeStr){
+  var a = dateStr.split("-"), b = timeStr.split(":");
+  return new Date(+a[0], +a[1]-1, +a[2], +b[0], +b[1], 0, 0).getTime();
+}
+function todayDi(){ return diFromDate(new Date()); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ---------- состояние ---------- */
+var S = {
+  tasks: [],
+  view: "timeline",
+  mode: "day",
+  cursor: todayDi(),
+  selHour: null,
+  zoom: false,
+  showDone: false,
+  editing: null,
+  form: null
+};
+
+/* ---------- хранилище ---------- */
+function loadStore(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(raw){ var o = JSON.parse(raw); if(o && Array.isArray(o.tasks)) S.tasks = o.tasks; }
+  }catch(e){}
+  if(!S.tasks.length) seed();
+}
+function saveStore(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify({v:1,tasks:S.tasks})); }catch(e){}
+}
+function seed(){
+  var t = todayDi();
+  S.tasks = [
+    mk("СОЗВОН С КОМАНДОЙ", 5, t, "15:00", t, "18:00", false),
+    mk("ОТЧЁТ ЗА НЕДЕЛЮ", 4, t, "10:00", t, "13:00", false),
+    mk("ЧТЕНИЕ", 2, t, "19:00", t, "21:00", false),
+    mk("СПОРТ", 3, t+1, "07:00", t+1, "08:00", false),
+    mk("ПРОЕКТ X", 4, t+2, "00:00", t+5, "23:59", true),
+    mk("СОБРАНИЕ ЖК", 3, t+3, "18:00", t+3, "20:00", false)
+  ];
+  saveStore();
+}
+function mk(title,c,sd,st,ed,et,allDay){
+  return { id: "t"+Math.random().toString(36).slice(2,9),
+    title:title, c:c,
+    s: tsFromParts(isoDate(sd), st),
+    e: tsFromParts(isoDate(ed), et),
+    allDay: !!allDay, done:false };
+}
+
+/* ---------- расчёт нагрузки ---------- */
+function taskHourRange(t){
+  var hs = hourKeyOfTs(t.s);
+  var he = hourKeyOfTs(Math.max(t.s, t.e - 1));
+  return [hs, he];
+}
+function activeTasks(){ return S.tasks.filter(function(t){ return !t.done; }); }
+
+/* нагрузка недели: сумма сложностей по каждому часу, средняя по занятым часам */
+function computeWeek(wstart){
+  var from = wstart*24, to = from + 24*7;
+  var loads = {}; var list = activeTasks();
+  for(var i=0;i<list.length;i++){
+    var t = list[i], r = taskHourRange(t);
+    var a = Math.max(r[0], from), b = Math.min(r[1], to-1);
+    for(var h=a; h<=b; h++){ loads[h] = (loads[h]||0) + t.c; }
+  }
+  var sum=0, n=0, peak=0, dayPeak={};
+  for(var k in loads){ if(loads.hasOwnProperty(k)){
+    var v = loads[k]; sum += v; n++;
+    if(v > peak) peak = v;
+    var dkey = Math.floor(k/24);
+    if(v > (dayPeak[dkey]||0)) dayPeak[dkey] = v;
+  } }
+  return { loads:loads, avg: n? sum/n : 0, peak:peak, dayPeak:dayPeak, busy:n };
+}
+/* цвет участка — отношение нагрузки участка к средней недели */
+function ratioIdx(r){
+  if(r <= 0) return 0;
+  if(r < 0.65) return 1;
+  if(r < 1.15) return 2;
+  if(r < 1.80) return 3;
+  if(r < 2.60) return 4;
+  return 5;
+}
+function tasksAtHour(hkey){
+  var out = [];
+  for(var i=0;i<S.tasks.length;i++){
+    var t = S.tasks[i], r = taskHourRange(t);
+    if(hkey >= r[0] && hkey <= r[1]) out.push(t);
+  }
+  return out;
+}
+function tasksOnDay(di){
+  var a = di*DAY, b = (di+1)*DAY-1;
+  return activeTasks().filter(function(t){ return t.e > a && t.s <= b; })
+    .sort(function(x,y){ return x.s-y.s; });
+}
+
+/* ---------- форматирование ---------- */
+function fmtRange(t){
+  var sd = diOfTs(t.s), ed = diOfTs(t.e);
+  if(t.allDay){
+    return sd===ed ? (fmtDay(sd)+" · ВЕСЬ ДЕНЬ")
+                   : (fmtDay(sd)+" → "+fmtDay(ed)+" · ВЕСЬ ДЕНЬ");
+  }
+  if(sd===ed) return fmtDay(sd)+" "+fmtTime(t.s)+" → "+fmtTime(t.e);
+  return fmtDay(sd)+" "+fmtTime(t.s)+" → "+fmtDay(ed)+" "+fmtTime(t.e);
+}
+function fmtDur(t){
+  var h = (t.e - t.s)/HOUR;
+  if(t.allDay){ var d = Math.round(h/24); return d+" СУТ."; }
+  if(h < 1) return "МЕНЬШЕ ЧАСА";
+  return (h%1===0 ? h : h.toFixed(1)) + " Ч";
+}
+
+/* ---------- отрисовка ---------- */
+var main = document.getElementById("main");
+function render(){
+  document.getElementById("hcount").textContent = activeTasks().length + " ЗАДАЧ · v" + APP_VER;
+  document.getElementById("hstat").innerHTML =
+    WD_S[wdIdx(todayDi())]+" "+fmtDay(todayDi())+"<br><b>"+fmtTime(Date.now())+"</b>";
+  if(S.view==="timeline") renderTimeline();
+  else if(S.view==="list") renderList();
+  else if(S.view==="form") renderForm();
+  else renderHelp();
+  var tabs = document.querySelectorAll(".tab");
+  for(var i=0;i<tabs.length;i++){
+    var v = tabs[i].getAttribute("data-tab");
+    tabs[i].className = "tab" + (v===S.view?" on":"") + (v==="form"?" add":"");
+  }
+  window.scrollTo(0,0);
+}
+
+/* ======== ЛЕНТА ======== */
+function renderTimeline(){
+  var wkStart = weekStartDi(S.cursor);
+  var wk = computeWeek(wkStart);
+  var isToday = S.cursor === todayDi();
+  var html = "";
+
+  html += '<div class="panel">';
+  html += '<div class="ptitle"><span>ПОЛОСА ВРЕМЕНИ</span><span>'+
+          (wk.busy? "СР.НЕД "+wk.avg.toFixed(1) : "ПУСТО")+'</span></div>';
+  html += '<div class="pbody">';
+
+  /* навигация */
+  html += '<div class="navrow">'+
+    '<button class="btn nbtn" data-act="prev">◀</button>'+
+    '<div class="navlab"><div class="nd1">'+WD_F[wdIdx(S.cursor)]+' '+fmtDay(S.cursor)+'</div>'+
+    '<div class="nd2">НЕДЕЛЯ '+fmtDay(wkStart)+' — '+fmtDay(wkStart+6)+'</div></div>'+
+    '<button class="btn nbtn" data-act="next">▶</button></div>';
+
+  /* переключатели */
+  html += '<div class="seg">'+
+    '<button class="btn'+(S.mode==="day"?" on":"")+'" data-act="mode-day">ДЕНЬ</button>'+
+    '<button class="btn'+(S.mode==="week"?" on":"")+'" data-act="mode-week">НЕДЕЛЯ</button>'+
+    '<button class="btn" data-act="today">СЕГОДНЯ</button>'+
+    '<button class="btn'+(S.zoom?" on":"")+'" data-act="zoom">КРУПНО</button></div>';
+
+  if(S.mode==="day") html += dayStrip(wk, isToday);
+  else html += weekStrips(wk, isToday);
+
+  html += '</div></div>';   /* panel */
+
+  /* легенда */
+  html += legendPanel(wk);
+
+  /* выбранный час */
+  if(S.mode==="day" && S.selHour!==null) html += hourPanel();
+
+  /* задачи дня */
+  html += dayTasksPanel();
+
+  main.innerHTML = html;
+}
+
+function dayStrip(wk, isToday){
+  var h, key, load, cellCls, inner = "";
+  var nowH = new Date().getHours();
+  var maxLoad = Math.max(1, wk.dayPeak[S.cursor] || 1);
+  var d = dateFromDi(S.cursor);
+
+  var html = '<div class="tlmeta"><b>'+WD_S[wdIdx(S.cursor)]+' '+pad2(d.getDate())+' '+
+             MONTHS[d.getMonth()]+' '+d.getFullYear()+'</b> · МАКС. ЧАСА: '+
+             (wk.dayPeak[S.cursor]||0)+'</div>';
+  html += '<div class="tlscroll"><div class="tlinner'+(S.zoom?" zoom":"")+'">';
+
+  html += '<div class="strip"><div class="grid"></div>';
+  for(h=0; h<24; h++){
+    key = S.cursor*24 + h;
+    load = wk.loads[key] || 0;
+    cellCls = "cell";
+    if(!load) cellCls += " empty";
+    if(S.selHour===h) cellCls += " sel";
+    if(isToday && h===nowH) cellCls += " now";
+    if(S.zoom) cellCls += " zoomcell";
+    var bh = load>0 ? Math.max(10, Math.round(Math.min(1, load/maxLoad)*100)) : 0;
+    inner += '<div class="'+cellCls+'" data-act="hour:'+h+'">'+
+             (load>0? '<i class="fill" style="height:'+bh+'%;background:'+
+                       PALETTE[ratioIdx(wk.avg? load/wk.avg : 0)]+'"></i>'+
+                       (S.zoom? '<span class="cnum">'+load+'</span>' : '') : '')+
+             '</div>';
+  }
+  html += inner + '</div>';
+
+  /* подписи часов */
+  html += '<div class="hrow">';
+  for(h=0; h<24; h++){
+    var cls = "hc" + (h%3?" small":"");
+    if(S.zoom) cls += " zoomcell";
+    if(isToday && h===nowH) cls += " now";
+    html += '<span class="'+cls+'">'+(h%3===0? pad2(h) : "")+'</span>';
+  }
+  html += '</div>';
+  html += '</div></div>';
+  return html;
+}
+
+function weekStrips(wk, isTodayOs){
+  var wkStart = weekStartDi(S.cursor);
+  var html = '<div class="hrow" style="margin-left:51px">';
+  for(var g=0; g<24; g++){
+    html += '<span class="hc'+(g%3?" small":"")+'">'+(g%3===0? pad2(g) : "")+'</span>';
+  }
+  html += '</div>';
+
+  for(var i=0;i<7;i++){
+    var di = wkStart+i, cells = "";
+    for(var h=0; h<24; h++){
+      var load = wk.loads[di*24+h] || 0;
+      var inner = "";
+      if(load>0){
+        var wp = Math.max(12, Math.round(Math.min(1, load/Math.max(1,wk.dayPeak[di]||1))*100));
+        inner = '<i class="wfill" style="height:'+wp+'%;background:'+
+                PALETTE[ratioIdx(wk.avg? load/wk.avg : 0)]+'"></i>';
+      }
+      cells += '<div class="wcell'+(load>0?"":" empty")+'" data-act="day:'+di+'">'+inner+'</div>';
+    }
+    var cur = di===S.cursor ? " cur" : "";
+    var tdy = di===todayDi() ? ' class="tdy"' : "";
+    html += '<div class="wrow">'+
+      '<div class="dlabel'+cur+'" data-act="day:'+di+'"><b>'+WD_S[i]+'</b>'+
+      '<span'+tdy+'>'+pad2(dateFromDi(di).getDate())+' '+MONTHS[dateFromDi(di).getMonth()]+'</span></div>'+
+      '<div class="wstrip">'+cells+'</div></div>';
+  }
+  return html;
+}
+
+function legendPanel(wk){
+  var mini = '<div class="mini">';
+  for(var q=1;q<=5;q++){
+    mini += '<div class="mseg"><i style="background:'+PALETTE[q]+'"></i>'+
+            '<span>'+q+'</span><em>'+CNAME[q].replace("НЕЖНО-","")+'</em></div>';
+  }
+  mini += '</div>';
+  return '<div class="panel"><div class="ptitle"><span>ЦВЕТ = НАГРУЗКА ÷ СРЕДНЯЯ НЕДЕЛИ</span>'+
+    '<span>'+ (wk.busy? "СР "+wk.avg.toFixed(1)+"/Ч" : "НЕТ ЗАДАЧ") +'</span></div>'+
+    '<div class="pbody">'+mini+
+    '<div class="note" style="border-top:0;padding-top:0">ВЫСОТА СТОЛБИКА = СУММА СЛОЖНОСТЕЙ В ЧАСЕ. '+
+    'ЦВЕТ = ЭТА СУММА В СРАВНЕНИИ СО СРЕДНЕЙ ЗА ЭТУ НЕДЕЛЮ. ПОДРОБНЫЕ ПОРОГИ — В СПРАВКЕ.</div>'+
+    '</div></div>';
+}
+
+function hourPanel(){
+  var key = S.cursor*24 + S.selHour;
+  var list = tasksAtHour(key);
+  var load = 0;
+  for(var i=0;i<list.length;i++) if(!list[i].done) load += list[i].c;
+  var html = '<div class="panel"><div class="ptitle"><span>ЧАС '+pad2(S.selHour)+':00 — '+pad2(S.selHour+1)+':00</span>'+
+    '<span>СУММА: '+load+'</span></div><div class="pbody">';
+  if(!list.length){
+    html += '<div class="empty-note">В ЭТОТ ЧАС НИЧЕГО НЕТ<br><br>'+
+            '<button class="btn pri" data-act="newat">+ ЗАДАЧА НА ЭТОТ ЧАС</button></div>';
+  } else {
+    for(var j=0;j<list.length;j++) html += taskCard(list[j], true);
+    html += '<button class="btn wide" style="margin-top:6px" data-act="newat">+ ЗАДАЧА НА ЭТОТ ЧАС</button>';
+  }
+  return html + '</div></div>';
+}
+
+function dayTasksPanel(){
+  var list = tasksOnDay(S.cursor);
+  var html = '<div class="panel"><div class="ptitle"><span>ЗАДАЧИ ДНЯ</span>'+
+             '<span>'+list.length+'</span></div><div class="pbody">';
+  if(!list.length) html += '<div class="empty-note">ДЕНЬ СВОБОДЕН</div>';
+  for(var i=0;i<list.length;i++) html += taskCard(list[i], true);
+  html += '</div></div>';
+  return html;
+}
+
+function taskCard(t, compact){
+  var col = PALETTE[t.c];
+  return '<div class="card'+(t.done?" done":"")+'" style="border-left-color:'+col+'" data-act="edit:'+t.id+'">'+
+    '<div class="cx" style="background:'+col+'">'+t.c+'</div>'+
+    '<div class="cinfo"><div class="ctitle">'+esc(t.title)+'</div>'+
+    '<div class="cmeta">'+fmtRange(t)+(compact? " · "+fmtDur(t) : "")+'</div></div>'+
+    '<div class="cacts">'+
+      '<button data-act="done:'+t.id+'">'+(t.done?"↺":"✓")+'</button>'+
+      '<button data-act="del:'+t.id+'">✕</button>'+
+    '</div></div>';
+}
+
+/* ======== СПИСОК ======== */
+function renderList(){
+  var now = Date.now(), t0 = todayDi();
+  var list = S.tasks.slice().sort(function(a,b){ return a.s-b.s; });
+  var showDone = S.showDone;
+  var groups = [
+    {name:"ПРОСРОЧЕНО", items:[]},
+    {name:"СЕГОДНЯ", items:[]},
+    {name:"БЛИЖАЙШИЕ 7 ДНЕЙ", items:[]},
+    {name:"ПОЗЖЕ", items:[]}
+  ];
+  var dayEnd = (t0+1)*DAY - 1;
+  for(var i=0;i<list.length;i++){
+    var t = list[i];
+    if(t.done && !showDone) continue;
+    if(t.e < now) groups[0].items.push(t);
+    else if(t.s <= dayEnd) groups[1].items.push(t);
+    else if(t.s <= dayEnd + 7*DAY) groups[2].items.push(t);
+    else groups[3].items.push(t);
+  }
+  var html = '<div class="panel"><div class="ptitle"><span>ВСЕ ЗАДАЧИ</span>'+
+    '<span>'+activeTasks().length+' АКТИВНЫХ</span></div><div class="pbody">'+
+    '<button class="btn wide '+(showDone?"on":"")+'" data-act="toggledone">'+
+    (showDone?"СКРЫТЬ ВЫПОЛНЕННЫЕ":"ПОКАЗАТЬ ВЫПОЛНЕННЫЕ")+'</button></div></div>';
+
+  var any = false;
+  for(var g=0; g<groups.length; g++){
+    if(!groups[g].items.length) continue;
+    any = true;
+    html += '<div class="grouph"><span>'+groups[g].name+'</span><span>'+groups[g].items.length+'</span></div>';
+    for(var j=0;j<groups[g].items.length;j++) html += taskCard(groups[g].items[j], true);
+  }
+  if(!any) html += '<div class="empty-note">ЗАДАЧ ПОКА НЕТ.<br>НАЖМИТЕ «+» ВНИЗУ.</div>';
+  main.innerHTML = html;
+}
+
+/* ======== ФОРМА ======== */
+function strToHM(str){ var a = String(str||"09:00").split(":");
+  return {h:pad((+a[0])||0), m:pad(Math.floor(((+(a[1]))||0)/5)*5)}; }
+
+function blankForm(){
+  var di = todayDi();
+  var f = { id:null, title:"", c:3, allDay:false };
+  isoToState(isoDate(di), "s", f); isoToState(isoDate(di), "e", f);
+  var a = strToHM("09:00"), b = strToHM("12:00");
+  f.sH = String(a.h); f.sMi = String(a.m); f.eH = String(b.h); f.eMi = String(b.m);
+  return f;
+}
+function openForm(task, preset){
+  if(task){
+    var f = { id:task.id, title:task.title, c:task.c, allDay:task.allDay };
+    isoToState(isoDate(diOfTs(task.s)), "s", f);
+    isoToState(isoDate(diOfTs(task.e)), "e", f);
+    var a = strToHM(fmtTime(task.s)), b = strToHM(fmtTime(task.e));
+    f.sH = String(a.h); f.sMi = String(a.m); f.eH = String(b.h); f.eMi = String(b.m);
+    S.editing = task.id; S.form = f;
+  } else {
+    S.editing = null;
+    S.form = blankForm();
+    if(preset){
+      if(preset.sIso) isoToState(preset.sIso, "s", S.form);
+      if(preset.eIso) isoToState(preset.eIso, "e", S.form);
+      if(preset.sTime){ var p1 = strToHM(preset.sTime); S.form.sH=p1.h; S.form.sMi=p1.m; }
+      if(preset.eTime){ var p2 = strToHM(preset.eTime); S.form.eH=p2.h; S.form.eMi=p2.m; }
+    }
+  }
+  S.err = "";
+  S.view = "form";
+  render();
+}
+/* значения селекторов уже хранятся в S.form (записываются на change) */
+function syncForm(){}
+
+function daysInMonth(y,m){ return new Date(y, m+1, 0).getDate(); }
+function pad(n){ return (n<10?"0":"")+n; }
+
+function stateToIso(f, pre){
+  var y = +f[pre+"Y"], m = +f[pre+"M"], d = Math.min(+f[pre+"D"], daysInMonth(y,m));
+  return y+"-"+pad(m+1)+"-"+pad(d);
+}
+function isoToState(iso, pre, f){
+  var a = (iso||isoDate(todayDi())).split("-");
+  f[pre+"Y"] = +a[0]; f[pre+"M"] = (+a[1])-1; f[pre+"D"] = +a[2];
+}
+
+/* один селектор-«окошко» */
+function selBox(id, val, opts, cls){
+  var o = "";
+  for(var i=0;i<opts.length;i++){
+    var it = opts[i];
+    o += '<option value="'+it[0]+'"'+(String(it[0])===String(val)?" selected":"")+'>'+it[1]+'</option>';
+  }
+  return '<select id="'+id+'" class="sb '+(cls||"")+'">'+o+'</select>';
+}
+function datePicker(pre, f){
+  var y = +f[pre+"Y"], m = +f[pre+"M"], d = +f[pre+"D"];
+  var days = [], months = [], years = [];
+  for(var i=1;i<=daysInMonth(y,m);i++) days.push([i, pad(i)]);
+  for(var j=0;j<12;j++) months.push([j, MONTHS[j]]);
+  var base = new Date().getFullYear();
+  for(var k=base-2;k<=base+8;k++) years.push([k, k]);
+  return '<div class="pick">'+
+    selBox(pre+"D", d, days)+
+    selBox(pre+"M", m, months)+
+    selBox(pre+"Y", y, years)+
+    '</div>';
+}
+function timePicker(pre, f){
+  var hs = [], ms = [];
+  for(var h=0;h<24;h++) hs.push([pad(h), pad(h)]);
+  for(var m=0;m<60;m+=5) ms.push([pad(m), pad(m)]);
+  return '<div class="pick">'+
+    selBox(pre+"H", pad(parseInt(f[pre+"H"],10)||0), hs)+
+    '<span class="colon">:</span>'+
+    selBox(pre+"Mi", pad(Math.floor((parseInt(f[pre+"Mi"],10)||0)/5)*5), ms)+
+    '</div>';
+}
+
+function renderForm(){
+  var f = S.form || blankForm();
+  var html = '<div class="panel"><div class="ptitle"><span>'+
+    (f.id? "ИЗМЕНИТЬ ЗАДАЧУ" : "НОВАЯ ЗАДАЧА")+'</span><span>СЛОЖНОСТЬ '+f.c+'</span></div><div class="pbody">';
+  if(S.err) html += '<div class="err">'+esc(S.err)+'</div>';
+
+  html += '<div class="field"><div class="lab">НАЗВАНИЕ</div>'+
+    '<input type="text" id="f-title" maxlength="120" placeholder="ЧТО НУЖНО СДЕЛАТЬ" value="'+esc(f.title)+'"></div>';
+
+  html += '<div class="field"><div class="lab">СЛОЖНОСТЬ</div><div class="cpick">';
+  for(var c=5;c>=1;c--){
+    html += '<button data-act="cval:'+c+'" class="'+(f.c===c?"on":"")+'"'+
+      (f.c===c? ' style="background:'+PALETTE[c]+'"' : ' style="color:'+PALETTE[c]+'"')+'>'+c+'</button>';
+  }
+  html += '</div><div class="note" style="border:0;margin-top:5px;padding-top:0">'+
+    '1 — '+CNAME[1]+' · 5 — '+CNAME[5]+'</div></div>';
+
+  html += '<div class="field"><div class="lab">СРОК: ОТ</div>'+
+    datePicker("s", f) + timePicker("s", f) +
+    '<div class="snip"><button class="btn" data-act="qs:today">СЕГОДНЯ</button>'+
+    '<button class="btn" data-act="qs:tmr">ЗАВТРА</button>'+
+    '<button class="btn" data-act="qs:wd">+7 ДНЕЙ</button></div></div>';
+
+  html += '<div class="field"><div class="lab">СРОК: ДО</div>'+
+    datePicker("e", f) + timePicker("e", f) +
+    '<div class="snip"><button class="btn" data-act="qe:1h">+1 ЧАС</button>'+
+    '<button class="btn" data-act="qe:3h">+3 ЧАСА</button>'+
+    '<button class="btn" data-act="qe:1">+1 ДЕНЬ</button>'+
+    '<button class="btn" data-act="qe:7">+7 ДНЕЙ</button></div></div>';
+
+  html += '<div class="field"><div class="chk'+(f.allDay?" on":"")+'" data-act="allday">'+
+    '<i>'+(f.allDay?"✕":"")+'</i><span>ВЕСЬ ДЕНЬ (00:00 → 23:59)</span></div></div>';
+
+  html += '<div class="note" style="margin:2px 0 10px">'+
+    (f.allDay? "ЗАДАЧА ЗАЙМЁТ ВЕСЬ ДЕНЬ ЦЕЛИКОМ."
+             : "ЗАДАЧА ЗАЙМЁТ ТОЛЬКО УКАЗАННЫЕ ЧАСЫ. В ЭТИ ЧАСЫ ЕЁ СЛОЖНОСТЬ СУММИРУЕТСЯ С ДРУГИМИ.")+'</div>';
+
+  html += '<div class="formacts">'+
+    (f.id? '<button class="btn dan" data-act="del:'+f.id+'">УДАЛИТЬ</button>' : '')+
+    '<button class="btn" data-act="cancel">ОТМЕНА</button>'+
+    '<button class="btn pri" data-act="save">СОХРАНИТЬ</button></div>';
+
+  main.innerHTML = html + '</div></div>';
+  wireForm();
+}
+
+/* значения селекторов -> состояние */
+function wireForm(){
+  var f = S.form; if(!f) return;
+  var t = document.getElementById("f-title");
+  if(t) t.addEventListener("input", function(){ f.title = t.value; });
+  var ids = ["sD","sM","sY","sH","sMi","eD","eM","eY","eH","eMi"];
+  ids.forEach(function(k){
+    var el = document.getElementById(k);
+    if(!el) return;
+    el.addEventListener("change", function(){ f[k] = el.value; S.err=""; autoFixEnd(f); });
+  });
+}
+
+/* если конец раньше начала — тянем конец на +1 час от начала */
+function autoFixEnd(f){
+  var s = tsFromParts(stateToIso(f,"s"), pad(f.sH)+":"+pad(f.sMi));
+  var e = tsFromParts(stateToIso(f,"e"), pad(f.eH)+":"+pad(f.eMi));
+  if(e <= s){
+    var ne = new Date(s + HOUR);
+    isoToState(isoDate(diOfTs(ne.getTime())), "e", f);
+    f.eH = pad(ne.getHours()); f.eMi = pad(Math.floor(ne.getMinutes()/5)*5);
+    var ed = document.getElementById("eD");
+    if(ed){
+      var pre = document.getElementById("eY").value+"-"+pad(+document.getElementById("eM").value+1);
+      var ds = document.getElementById("eD");
+      ds.innerHTML = "";
+      var dim = daysInMonth(+f.eY, +f.eM);
+      for(var i=1;i<=dim;i++){
+        var op = document.createElement("option");
+        op.value = i; op.textContent = pad(i);
+        if(i === +f.eD) op.selected = true;
+        ds.appendChild(op);
+      }
+      document.getElementById("eM").value = +f.eM;
+      document.getElementById("eY").value = +f.eY;
+      document.getElementById("eH").value = +f.eH;
+      document.getElementById("eMi").value = +f.eMi;
+    }
+  }
+}
+
+/* ======== СПРАВКА ======== *//* ======== СПРАВКА ======== */
+function renderHelp(){
+  var html = '<div class="panel"><div class="ptitle"><span>СПРАВКА / ПРАВИЛА</span><span>v1.0</span></div>'+
+  '<div class="pbody help">'+
+  '<h3>ПОЛОСА ВРЕМЕНИ</h3>'+
+  'Горизонтальная прямая = время. Каждая клетка — <b>1 час</b>. Слева/справа свёрнута вся неделя, '+
+  'ниже — подписи часов. Кнопка <b>ДЕНЬ</b> показывает один день, <b>НЕДЕЛЯ</b> — семь полос сразу, '+
+  '<b>КРУПНО</b> растягивает часы для точного попадания пальцем.<br>'+
+  'Свайп влево/вправо по полосе — следующая/предыдущая дата. Кнопка <b>СЕГОДНЯ</b> возвращает к текущей дате.'+
+
+  '<h3>КАК СКЛАДЫВАЕТСЯ СЛОЖНОСТЬ</h3>'+
+  'У каждой задачи сложность от 1 до 5. В каждом часе сложности всех задач <b>суммируются</b>. '+
+  'Пример: с 15:00 до 24:00 стоят 3 задачи сложности 5 → нагрузка участка = 3 × 5 = <b>15</b>. '+
+  'Задачи могут накладываться друг на друга — нагрузка растёт.'+
+
+  '<h3>ЦВЕТ УЧАСТКА</h3>'+
+  'Считается средняя нагрузка за неделю (среднее по занятым часам этой недели). '+
+  'Затем нагрузка участка делится на эту среднюю и получается коэффициент:<br>'+
+  '<span style="color:#7fd4ff">1 НЕЖНО-ГОЛУБОЙ</span> — ниже 0.65 · '+
+  '<span style="color:#39d353">2 ЗЕЛЁНЫЙ</span> — 0.65–1.15 · '+
+  '<span style="color:#ffe066">3 ЖЁЛТЫЙ</span> — 1.15–1.80 · '+
+  '<span style="color:#ff8c1a">4 ОРАНЖЕВЫЙ</span> — 1.80–2.60 · '+
+  '<span style="color:#ff3b30">5 КРАСНЫЙ</span> — выше 2.60.<br>'+
+  'У каждой недели своя средняя, поэтому одна и та же нагрузка в разные недели красится по-разному.'+
+
+  '<h3>ЗАДАЧИ</h3>'+
+  'Тап по часу — список задач этого часа и кнопка «+ ЗАДАЧА НА ЭТОТ ЧАС». '+
+  'Тап по задаче — изменение. «✓» — выполнено (выполненные не влияют на полосу), «✕» — удалить.'+
+  'Срок задаётся от дня/часа до дня/часа, либо «ВЕСЬ ДЕНЬ».'+
+
+  '<h3>УСТАНОВКА НА ANDROID</h3>'+
+  'Откройте приложение в Chrome → меню (⋮) → <b>Добавить на главный экран</b> / '+
+  '<b>Установить приложение</b>. Дальше оно открывается как обычное приложение и работает офлайн.'+
+
+  '<h3>ОБНОВЛЕНИЯ</h3>'+
+  'ВЕРСИЯ <b>'+APP_VER+'</b>. Приложение само подтягивает свежие файлы с сайта при каждом открытии. '+
+  'Если после правок на GitHub изменений не видно — нажмите <b>ОЧИСТИТЬ КЭШ</b> и откройте заново.'+
+  '<div class="formacts" style="margin-top:8px">'+
+  '<button class="btn" data-act="refresh">ОБНОВИТЬ</button>'+
+  '<button class="btn" data-act="clearcache">ОЧИСТИТЬ КЭШ</button></div>'+
+
+  '<h3>ДАННЫЕ</h3>'+
+  'Всё хранится в памяти телефона, без интернета и аккаунтов. Делайте резервную копию.'+
+  '<div class="formacts" style="margin-top:10px">'+
+  '<button class="btn" data-act="export">ЭКСПОРТ</button>'+
+  '<button class="btn" data-act="import">ИМПОРТ</button>'+
+  '<button class="btn" data-act="seed">ПРИМЕРЫ</button>'+
+  '<button class="btn dan" data-act="wipe">ОЧИСТИТЬ</button></div>'+
+  '<input type="file" id="filein" accept="application/json,.json" style="display:none">'+
+  '</div></div>';
+  main.innerHTML = html;
+  var fi = document.getElementById("filein");
+  fi.addEventListener("change", function(ev){
+    var file = ev.target.files && ev.target.files[0]; if(!file) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      try{
+        var o = JSON.parse(fr.result);
+        var arr = Array.isArray(o)? o : o.tasks;
+        if(!Array.isArray(arr)) throw 0;
+        S.tasks = arr.filter(function(t){ return t && t.title && t.s && t.e; });
+        saveStore(); alert("ЗАГРУЖЕНО ЗАДАЧ: "+S.tasks.length); S.view="list"; render();
+      }catch(e){ alert("ФАЙЛ НЕ ПОДХОДИТ"); }
+    };
+    fr.readAsText(file);
+  });
+}
+
+/* ======== СОБЫТИЯ ======== */
+function buzz(){ try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){} }
+
+document.querySelector("nav.tabs").addEventListener("click", function(e){
+  var b = e.target.closest(".tab"); if(!b) return;
+  var v = b.getAttribute("data-tab");
+  buzz();
+  if(v==="form"){ if(S.view!=="form") openForm(null); return; }
+  if(S.view==="form"){ syncForm(); }
+  S.view = v; S.selHour = null; render();
+});
+
+main.addEventListener("click", function(e){
+  var el = e.target.closest("[data-act]"); if(!el) return;
+  var act = el.getAttribute("data-act");
+  var p = act.split(":");
+  buzz();
+
+  switch(p[0]){
+    case "prev": step(-1); return;
+    case "next": step(1); return;
+    case "mode-day": S.mode="day"; S.selHour=null; render(); return;
+    case "mode-week": S.mode="week"; S.selHour=null; render(); return;
+    case "today": S.cursor=todayDi(); render(); return;
+    case "zoom": S.zoom=!S.zoom; render(); return;
+    case "hour":
+      S.selHour = +p[1];
+      render();
+      if(S.zoom){
+        var sc = document.querySelector(".tlscroll");
+        if(sc){ var cell = sc.querySelector(".cell.sel");
+          if(cell) sc.scrollLeft = cell.offsetLeft - sc.clientWidth/2 + cell.offsetWidth/2; }
+      }
+      return;
+    case "day": S.cursor = +p[1]; S.mode="day"; S.selHour=null; render(); return;
+    case "edit": var t=byId(p[1]); if(t) openForm(t); return;
+    case "del": delTask(p[1]); return;
+    case "done": toggleDone(p[1]); return;
+    case "toggledone": S.showDone=!S.showDone; render(); return;
+    case "newat":
+      openForm(null, { sIso:isoDate(S.cursor), eIso:isoDate(S.cursor),
+        sTime: S.selHour!==null? pad(S.selHour)+":00" : "09:00",
+        eTime: S.selHour!==null? pad(Math.min(23,S.selHour+1))+":00" : "12:00" });
+      return;
+    case "cval": S.form.c=+p[1]; renderForm(); return;
+    case "allday": S.form.allDay=!S.form.allDay; renderForm(); return;
+    case "qs": {
+      var base = todayDi() + (p[1]==="tmr"?1:0) + (p[1]==="wd"?7:0);
+      var oldS = tsFromParts(stateToIso(S.form,"s"), pad(S.form.sH)+":"+pad(S.form.sMi));
+      var oldE = tsFromParts(stateToIso(S.form,"e"), pad(S.form.eH)+":"+pad(S.form.eMi));
+      var dur = Math.max(HOUR, oldE - oldS);
+      isoToState(isoDate(base), "s", S.form);
+      var ne = tsFromParts(isoDate(base), pad(S.form.sH)+":"+pad(S.form.sMi)) + dur;
+      isoToState(isoDate(diOfTs(ne)), "e", S.form);
+      S.err=""; renderForm(); return;
+    }
+    case "qe": {
+      var st = tsFromParts(stateToIso(S.form,"s"), pad(S.form.sH)+":"+pad(S.form.sMi));
+      var add = p[1]==="1h"? HOUR : p[1]==="3h"? 3*HOUR : p[1]==="1"? DAY : 7*DAY;
+      var en = st + add;
+      isoToState(isoDate(diOfTs(en)), "e", S.form);
+      S.form.eH = pad(new Date(en).getHours());
+      S.form.eMi = pad(Math.floor(new Date(en).getMinutes()/5)*5);
+      S.err=""; renderForm(); return;
+    }
+    case "save": saveForm(); return;
+    case "cancel": S.form=null; S.editing=null; S.view="timeline"; render(); return;
+    case "export": exportJSON(); return;
+    case "import": document.getElementById("filein").click(); return;
+    case "refresh":
+      clearAppCache(true);
+      return;
+    case "clearcache":
+      clearAppCache(false);
+      return;
+    case "seed": seed(); S.view="timeline"; S.cursor=todayDi(); render(); return;
+    case "wipe":
+      if(confirm("УДАЛИТЬ ВСЕ ЗАДАЧИ? ЭТО НЕОБРАТИМО.")){
+        S.tasks=[]; saveStore(); S.view="list"; render();
+      }
+      return;
+  }
+});
+
+function step(dir){
+  if(S.mode==="day") S.cursor += dir;
+  else S.cursor += 7*dir;
+  S.selHour = null;
+  render();
+}
+function byId(id){
+  for(var i=0;i<S.tasks.length;i++) if(S.tasks[i].id===id) return S.tasks[i];
+  return null;
+}
+function delTask(id){
+  var t = byId(id); if(!t) return;
+  if(!confirm("УДАЛИТЬ: "+t.title+"?")) return;
+  S.tasks = S.tasks.filter(function(x){ return x.id!==id; });
+  saveStore();
+  if(S.view==="form"){ S.form=null; S.view="timeline"; S.cursor = S.cursor; }
+  render();
+}
+function toggleDone(id){
+  var t = byId(id); if(!t) return;
+  t.done = !t.done; saveStore(); render();
+}
+function saveForm(){
+  var f = S.form;
+  if(!f.title || !f.title.trim()){ S.err="ВВЕДИТЕ НАЗВАНИЕ"; renderForm(); return; }
+  var sIso = stateToIso(f,"s"), eIso = stateToIso(f,"e");
+  var s, e;
+  if(f.allDay){
+    s = tsFromParts(sIso, "00:00");
+    e = tsFromParts(eIso, "23:59");
+  } else {
+    s = tsFromParts(sIso, pad(f.sH)+":"+pad(f.sMi));
+    e = tsFromParts(eIso, pad(f.eH)+":"+pad(f.eMi));
+  }
+  if(e <= s){ S.err="КОНЕЦ ДОЛЖЕН БЫТЬ ПОЗЖЕ НАЧАЛА — ПОПРАВЬТЕ «СРОК: ДО»"; renderForm(); return; }
+
+  if(f.id){
+    var t = byId(f.id);
+    if(t){ t.title=f.title.trim(); t.c=f.c; t.s=s; t.e=e; t.allDay=f.allDay; }
+  } else {
+    S.tasks.push({ id:"t"+Math.random().toString(36).slice(2,9), title:f.title.trim(),
+      c:f.c, s:s, e:e, allDay:f.allDay, done:false });
+  }
+  saveStore();
+  S.cursor = diOfTs(s);
+  S.mode = "day";
+  S.selHour = new Date(s).getHours();
+  S.form = null; S.editing = null; S.err = "";
+  S.view = "timeline";
+  render();
+}
+function clearAppCache(thenReload){
+  var done = function(){
+    if(thenReload) location.reload();
+    else alert("КЭШ ОЧИЩЕН. ЗАКРОЙТЕ И ОТКРОЙТЕ ПРИЛОЖЕНИЕ ЗАНОВО.");
+  };
+  var jobs = [];
+  if(window.caches && caches.keys){
+    jobs.push(caches.keys().then(function(keys){
+      return Promise.all(keys.map(function(k){ return caches.delete(k); }));
+    }));
+  }
+  if(navigator.serviceWorker && navigator.serviceWorker.getRegistrations){
+    jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){
+      return Promise.all(rs.map(function(r){ return r.unregister(); }));
+    }));
+  }
+  Promise.all(jobs).then(done).catch(done);
+}
+
+function exportJSON(){
+  var data = JSON.stringify({v:1, tasks:S.tasks}, null, 1);
+  var blob = new Blob([data], {type:"application/json"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "task-bios-"+isoDate(todayDi())+".json";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+
+/* свайпы по ленте */
+var tx=0, ty=0, tt=false;
+main.addEventListener("touchstart", function(e){
+  if(S.view!=="timeline") return;
+  if(e.touches.length!==1) { tt=false; return; }
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = true;
+}, {passive:true});
+main.addEventListener("touchend", function(e){
+  if(!tt) return; tt=false;
+  var t = e.changedTouches[0];
+  var dx = t.clientX - tx, dy = t.clientY - ty;
+  if(Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)*1.6 && !e.target.closest(".tlscroll,button,input")){
+    step(dx<0? 1 : -1);
+  }
+}, {passive:true});
+
+/* часы в шапке */
+setInterval(function(){
+  document.getElementById("hstat").innerHTML =
+    WD_S[wdIdx(todayDi())]+" "+fmtDay(todayDi())+"<br><b>"+fmtTime(Date.now())+"</b>";
+}, 20000);
+
+/* PWA */
+if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").then(function(reg){
+      /* проверяем обновления при каждом запуске */
+      reg.update().catch(function(){});
+      reg.addEventListener("updatefound", function(){
+        var nw = reg.installing;
+        if(!nw) return;
+        nw.addEventListener("statechange", function(){
+          if(nw.state === "installed" && navigator.serviceWorker.controller){
+            nw.postMessage({type:"SKIP_WAITING"});
+            setTimeout(function(){ location.reload(); }, 400);
+          }
+        });
+      });
+    }).catch(function(){});
+    /* обновляем при возврате в приложение */
+    document.addEventListener("visibilitychange", function(){
+      if(document.visibilityState === "visible" && navigator.serviceWorker.controller){
+        navigator.serviceWorker.controller.postMessage({type:"SKIP_WAITING"});
+      }
+    });
+  });
+}
+
+/* старт */
+loadStore();
+render();
+</script>
+</body>
+</html>

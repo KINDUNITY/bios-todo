@@ -144,6 +144,27 @@ main{padding:10px 8px 20px;max-width:640px;margin:0 auto}
 .acchead .sub{font-size:10px;color:#7ea2a2;letter-spacing:.06em}
 .accbody{padding:6px}
 .acc.closed .accbody{display:none}
+.accbody.tasklist{
+  max-height:calc(100dvh - 470px);
+  min-height:120px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
+.accbody.tasklist::-webkit-scrollbar{width:6px}
+.accbody.tasklist::-webkit-scrollbar-thumb{background:var(--acc-deep)}
+.accbody.scrolly{
+  max-height:calc(100dvh - 400px);
+  min-height:150px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
+.accbody.scrolly::-webkit-scrollbar{width:6px}
+.accbody.scrolly::-webkit-scrollbar-thumb{background:var(--acc-deep);border-radius:0}
+.accbody.scrolly::-webkit-scrollbar-track{background:#080f10}
 .acc.locked{opacity:.5}
 
 /* listrows */
@@ -362,7 +383,7 @@ var MONTHS  = ["ЯНВ","ФЕВ","МАР","АПР","МАЙ","ИЮН","ИЮЛ","�
 var WD_S    = ["ПН","ВТ","СР","ЧТ","ПТ","СБ","ВС"];
 var WD_F    = ["ПОНЕДЕЛЬНИК","ВТОРНИК","СРЕДА","ЧЕТВЕРГ","ПЯТНИЦА","СУББОТА","ВОСКРЕСЕНЬЕ"];
 var LS_KEY  = "bios_tasks_v1";
-var APP_VER = "2.0";
+var APP_VER = "2.3";
 
 /* ---------- даты и день-индексы ---------- */
 function diFromDate(d){ return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY); }
@@ -423,11 +444,26 @@ var S = {
 
 /* ---------- хранилище ---------- */
 function loadStore(){
-  try{
-    var raw = localStorage.getItem(LS_KEY);
-    if(raw){ var o = JSON.parse(raw); if(o && Array.isArray(o.tasks)) S.tasks = o.tasks; }
-  }catch(e){}
-  if(!S.tasks.length) seed();
+  var raw = null;
+  try{ raw = localStorage.getItem(LS_KEY); }catch(e){}
+  if(raw){
+    try{
+      var o = JSON.parse(raw);
+      if(o && Array.isArray(o.tasks)){ S.tasks = o.tasks; return; }
+    }catch(e){}
+    /* основная копия битая — пробуем резервную */
+    try{
+      var b = JSON.parse(localStorage.getItem(LS_KEY + "_backup") || "null");
+      if(b && Array.isArray(b.tasks)){ S.tasks = b.tasks; saveStore(); return; }
+    }catch(e){}
+  }
+  /* самый первый запуск: показать примеры ОДИН раз */
+  var seeded = false;
+  try{ seeded = localStorage.getItem("bios_seeded") === "1"; }catch(e){}
+  if(!seeded){
+    seed();
+    try{ localStorage.setItem("bios_seeded","1"); }catch(e){}
+  }
 }
 var PREFS_KEY = "bios_prefs_v1";
 function savePrefs(){
@@ -448,10 +484,24 @@ function loadPrefs(){
   }catch(e){}
 }
 function saveStore(){
-  try{ localStorage.setItem(LS_KEY, JSON.stringify({v:1,tasks:S.tasks})); }catch(e){}
+  var data = JSON.stringify({v:1,ts:Date.now(),tasks:S.tasks});
+  try{ localStorage.setItem(LS_KEY, data); }catch(e){}
+  try{ localStorage.setItem(LS_KEY + "_backup", data); }catch(e){}
+}
+
+/* попросить телефон не удалять данные приложения */
+function askPersist(){
+  try{
+    if(navigator.storage && navigator.storage.persist){
+      navigator.storage.persisted().then(function(ok){
+        if(!ok) navigator.storage.persist();
+      });
+    }
+  }catch(e){}
 }
 function seed(){
   var t = todayDi();
+  try{ localStorage.setItem("bios_seeded","1"); }catch(e){}
   S.tasks = [
     mk("СОЗВОН С КОМАНДОЙ", 5, t, "15:00", t, "18:00", false),
     mk("ОТЧЁТ ЗА НЕДЕЛЮ", 4, t, "10:00", t, "13:00", false),
@@ -557,6 +607,10 @@ function render(){
 
 /* ======== ЛЕНТА ======== */
 /* ================= ЛЕНТА: ГОД → НЕДЕЛИ / ДНИ → ДЕНЬ ================= */
+function dayTitle(di){
+  var d = dateFromDi(di);
+  return WD_S[wdIdx(di)]+' '+pad2(d.getDate())+' '+MONTHS[d.getMonth()];
+}
 function yearOf(di){ return dateFromDi(di).getFullYear(); }
 
 function renderTimeline(){
@@ -564,14 +618,16 @@ function renderTimeline(){
   var wk = computeWeek(wkStart);
   var html = '<div class="panel"><div class="pbody">';
 
-  /* --- шапка: год --- */
-  html += '<div class="yrhead"><b>'+yearOf(S.cursor)+'</b>'+
-          '<span>'+MONTHS[dateFromDi(S.cursor).getMonth()]+' · НЕД. '+weekNum(wkStart)+'</span>'+
-          '<div class="yrmove">'+
-            '<button class="btn" data-act="yr:-1">◀</button>'+
-            '<button class="btn" data-act="today">СЕГОДНЯ</button>'+
-            '<button class="btn" data-act="yr:1">▶</button>'+
-          '</div></div>';
+  /* --- шапка: год (только когда не открыт конкретный день) --- */
+  if(S.level !== "day"){
+    html += '<div class="yrhead"><b>'+yearOf(S.cursor)+'</b>'+
+            '<span>'+MONTHS[dateFromDi(S.cursor).getMonth()]+' · НЕД. '+weekNum(wkStart)+'</span>'+
+            '<div class="yrmove">'+
+              '<button class="btn" data-act="yr:-1">◀</button>'+
+              '<button class="btn" data-act="today">СЕГОДНЯ</button>'+
+              '<button class="btn" data-act="yr:1">▶</button>'+
+            '</div></div>';
+  }
 
   if(S.level === "day"){
     /* --- окошко дня: старые окна пропадают --- */
@@ -585,12 +641,20 @@ function renderTimeline(){
 
   html += '</div></div>';
   main.innerHTML = html;
+
+  /* при открытых НЕДЕЛЯХ — прокрутка к текущей неделе */
+  if(S.level !== "day" && S.panel === "weeks"){ fitWeeks(); scrollWeeksToCurrent(); }
+
   if(S.level === "day" && S.selHour !== null) {
     var hp = hourPanel();
     main.insertAdjacentHTML("beforeend", hp);
   }
-  if(S.level === "day") main.insertAdjacentHTML("beforeend", dayTasksPanel());
-  if(S.level === "day") main.insertAdjacentHTML("beforeend", installBanner());
+  if(S.level === "day"){
+    main.insertAdjacentHTML("beforeend", dayTasksPanel());
+    var banner = installBanner();
+    if(banner) main.insertAdjacentHTML("beforeend", banner);
+    fitTasks();
+  }
 }
 
 /* ---------- окно 1: список недель года ---------- */
@@ -634,7 +698,40 @@ function weeksAccordion(wkStart){
       '<span class="ar">'+(open?"▼":"▶")+'</span>'+
       '<span class="tt">НЕДЕЛИ<span class="sub"> · '+total+' ЗАДАЧ В ГОДУ</span></span>'+
     '</button>'+
-    '<div class="accbody">'+rows+'</div></div>';
+    '<div class="accbody scrolly" id="weeksScroll">'+rows+'</div></div>';
+}
+
+/* подогнать лист задач дня под экран */
+function fitTasks(){
+  var box = document.getElementById("tasksScroll");
+  if(!box) return;
+  var docTop = box.getBoundingClientRect().top + (window.scrollY || 0);
+  var nav = 78;                            /* нижнее меню */
+  var bn = document.getElementById("installWrap");
+  var bnH = bn ? Math.round(bn.getBoundingClientRect().height) + 10 : 0;
+  var h = window.innerHeight - docTop - nav - bnH - 8;
+  box.style.maxHeight = Math.max(110, Math.round(h)) + "px";
+}
+
+/* подогнать фиксированное окно недель под экран */
+function fitWeeks(){
+  var box = document.getElementById("weeksScroll");
+  if(!box) return;
+  var docTop = box.getBoundingClientRect().top + (window.scrollY || 0);
+  var reserve = 180;                      /* шапка ДНИ НЕДЕЛИ + нижнее меню + отступы */
+  var h = window.innerHeight - docTop - reserve;
+  box.style.maxHeight = Math.max(150, Math.round(h)) + "px";
+}
+
+/* прокрутить список недель к текущей неделе */
+function scrollWeeksToCurrent(){
+  var box = document.getElementById("weeksScroll");
+  if(!box) return;
+  var row = box.querySelector(".wkrow.cur");
+  if(!row) return;
+  var target = row.offsetTop - box.clientHeight/2 + row.offsetHeight/2;
+  var max = box.scrollHeight - box.clientHeight;
+  box.scrollTop = Math.max(0, Math.min(max, target));
 }
 
 /* ---------- окно 2: дни недели ---------- */
@@ -674,8 +771,7 @@ function dayWindow(wk){
   var isToday = (S.cursor === todayDi());
   var d = dateFromDi(S.cursor);
   var html = '<div class="daywin">';
-  html += '<div class="dwhead"><b>'+WD_F[wdIdx(S.cursor)]+' '+pad2(d.getDate())+' '+
-          MONTHS[d.getMonth()]+'</b><span>НЕД.'+weekNum(S.cursor)+'</span></div>';
+  html += '<div class="dwhead"><b>'+dayTitle(S.cursor)+'</b><span>НЕД.'+weekNum(S.cursor)+'</span></div>';
   html += '<div class="seg" style="margin-bottom:4px">'+
     '<button class="btn" data-act="prev">◀</button>'+
     '<button class="btn'+(S.zoom?" on":"")+'" data-act="zoom">КРУПНО</button>'+
@@ -786,12 +882,20 @@ function hourPanel(){
 
 function dayTasksPanel(){
   var list = tasksOnDay(S.cursor);
-  var html = '<div class="panel"><div class="ptitle"><span>ЗАДАЧИ ДНЯ</span>'+
-             '<span>'+list.length+'</span></div><div class="pbody">';
-  if(!list.length) html += '<div class="empty-note">ДЕНЬ СВОБОДЕН</div>';
-  for(var i=0;i<list.length;i++) html += taskCard(list[i], true);
-  html += '</div></div>';
-  return html;
+  var rows = "";
+  if(!list.length){
+    rows = '<div class="empty-note">ДЕНЬ СВОБОДЕН<br><br>'+
+           '<button class="btn pri" data-act="newtoday">+ ЗАДАЧА</button></div>';
+  } else {
+    for(var i=0;i<list.length;i++) rows += taskCard(list[i], true);
+    rows += '<button class="btn wide" style="margin-top:4px" data-act="newtoday">+ ЗАДАЧА</button>';
+  }
+  return '<div class="acc open" style="margin-top:6px">'+
+    '<div class="acchead" style="cursor:default">'+
+      '<span class="ar">▤</span>'+
+      '<span class="tt">ЗАДАЧИ ДНЯ<span class="sub"> · '+list.length+'</span></span>'+
+    '</div>'+
+    '<div class="accbody tasklist" id="tasksScroll">'+rows+'</div></div>';
 }
 
 function taskCard(t, compact){
@@ -1075,8 +1179,14 @@ function renderSettings(){
   }
 
   /* данные */
-  html += '<div class="field"><div class="lab">ДАННЫЕ</div><div class="formacts">'+
-    '<button class="btn" data-act="export">ЭКСПОРТ</button>'+
+  var cnt = S.tasks.length, done = S.tasks.filter(function(t){return t.done;}).length;
+  html += '<div class="field"><div class="lab">ДАННЫЕ</div>'+
+    '<div class="note" style="border:0;padding:0;margin-bottom:6px">'+
+    'СОХРАНЕНО В ПАМЯТИ ТЕЛЕФОНА: <b>'+cnt+'</b> ЗАДАЧ'+(done? ' ('+done+' ВЫПОЛНЕНО)':'')+'.<br>'+
+    'ДАННЫЕ НЕ ПРИВЯЗАНЫ К САЙТУ — ЕСЛИ ОЧИСТИТЬ ДАННЫЕ БРАУЗЕРА ИЛИ ОТКРЫТЬ В ДРУГОМ БРАУЗЕРЕ, '+
+    'СПИСОК БУДЕТ ПУСТЫМ. ДЕЛАЙТЕ ЭКСПОРТ.</div>'+
+    '<div class="formacts">'+
+    '<button class="btn pri" data-act="export">ЭКСПОРТ</button>'+
     '<button class="btn" data-act="import">ИМПОРТ</button>'+
     '<button class="btn" data-act="seed">ПРИМЕРЫ</button>'+
     '<button class="btn dan" data-act="wipe">ОЧИСТИТЬ</button></div></div>';
@@ -1167,6 +1277,10 @@ main.addEventListener("click", function(e){
     case "del": delTask(p[1]); return;
     case "done": toggleDone(p[1]); return;
     case "toggledone": S.showDone=!S.showDone; savePrefs(); render(); return;
+    case "newtoday":
+      openForm(null, { sIso:isoDate(S.cursor), eIso:isoDate(S.cursor),
+        sTime:"09:00", eTime:"12:00" });
+      return;
     case "newat":
       openForm(null, { sIso:isoDate(S.cursor), eIso:isoDate(S.cursor),
         sTime: S.selHour!==null? pad(S.selHour)+":00" : "09:00",
@@ -1324,6 +1438,11 @@ main.addEventListener("touchend", function(e){
   }
 }, {passive:true});
 
+window.addEventListener("resize", function(){
+  if(S.level !== "day" && S.panel === "weeks"){ fitWeeks(); scrollWeeksToCurrent(); }
+  else if(S.level === "day") fitTasks();
+});
+
 /* часы в шапке */
 setInterval(function(){
   document.getElementById("hstat").innerHTML =
@@ -1344,15 +1463,15 @@ function installBanner(){
   if(IS_STANDALONE) return "";
   try{ if(localStorage.getItem("bios_install_hide")==="1") return ""; }catch(e){}
   if(installEvt){
-    return '<div class="panel"><div class="ptitle"><span>УСТАНОВИТЬ ПРИЛОЖЕНИЕ</span><span>ANDROID</span></div>'+
+    return '<div id="installWrap"><div class="panel"><div class="ptitle"><span>УСТАНОВИТЬ ПРИЛОЖЕНИЕ</span><span>ANDROID</span></div>'+
       '<div class="pbody"><div class="formacts">'+
       '<button class="btn pri" style="flex:2" data-act="install">УСТАНОВИТЬ</button>'+
-      '<button class="btn" data-act="hideinstall">СКРЫТЬ</button></div></div></div>';
+      '<button class="btn" data-act="hideinstall">СКРЫТЬ</button></div></div></div></div>';
   }
-  return '<div class="panel"><div class="ptitle"><span>УСТАНОВИТЬ ПРИЛОЖЕНИЕ</span><span>ANDROID</span></div>'+
+  return '<div id="installWrap"><div class="panel"><div class="ptitle"><span>УСТАНОВИТЬ ПРИЛОЖЕНИЕ</span><span>ANDROID</span></div>'+
     '<div class="pbody"><div class="formacts">'+
     '<button class="btn pri" style="flex:2" data-act="install">УСТАНОВИТЬ</button>'+
-    '<button class="btn" data-act="hideinstall">СКРЫТЬ</button></div></div></div>';
+    '<button class="btn" data-act="hideinstall">СКРЫТЬ</button></div></div></div></div>';
 }
 
 /* PWA */
@@ -1384,6 +1503,7 @@ if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
 /* старт */
 loadStore();
 loadPrefs();
+askPersist();
 render();
 </script>
 </body>

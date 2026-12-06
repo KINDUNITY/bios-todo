@@ -3,7 +3,7 @@
    кэш используется только как запасной вариант (офлайн).
    Поэтому правки, загруженные на GitHub, появляются на телефоне сразу. */
 
-const CACHE = 'task-bios-v5';
+const CACHE = 'task-bios-v8';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
